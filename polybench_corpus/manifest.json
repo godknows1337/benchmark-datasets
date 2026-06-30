@@ -1,0 +1,893 @@
+{
+  "schema_version": 1,
+  "source": "PolyBench/C 4.2.1, all defined functions per kernel TU",
+  "root": ".",
+  "deduplication": "raw SHA-256; first occurrence wins",
+  "split_policy": {
+    "polybench": "all PolyBench functions (zero-shot transfer eval)"
+  },
+  "stats": {
+    "kernels_compiled": 30,
+    "functions_extracted": 120,
+    "trivial_dropped": 0,
+    "unique_files": 120,
+    "duplicates_removed": 0,
+    "split_counts": {
+      "polybench": 120
+    },
+    "per_benchmark": {
+      "2mm": 4,
+      "3mm": 4,
+      "adi": 4,
+      "atax": 4,
+      "bicg": 4,
+      "cholesky": 4,
+      "correlation": 4,
+      "covariance": 4,
+      "deriche": 4,
+      "doitgen": 4,
+      "durbin": 4,
+      "fdtd-2d": 4,
+      "floyd-warshall": 4,
+      "gemm": 4,
+      "gemver": 4,
+      "gesummv": 4,
+      "gramschmidt": 4,
+      "heat-3d": 4,
+      "jacobi-1d": 4,
+      "jacobi-2d": 4,
+      "lu": 4,
+      "ludcmp": 4,
+      "mvt": 4,
+      "nussinov": 4,
+      "seidel-2d": 4,
+      "symm": 4,
+      "syr2k": 4,
+      "syrk": 4,
+      "trisolv": 4,
+      "trmm": 4
+    }
+  },
+  "entries": [
+    {
+      "path": "2mm__init_array.bc",
+      "benchmark": "2mm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "51783dfabc2dc2fd5599ab1e29fa34e4dbba86b96e146843270e69f2887621f0"
+    },
+    {
+      "path": "2mm__kernel_2mm.bc",
+      "benchmark": "2mm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "24dcc9d79975c7f7cd6421fc4ecc2750157086e2591f368ef57a5a1d5b48d8a3"
+    },
+    {
+      "path": "2mm__main.bc",
+      "benchmark": "2mm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "90c6c3b7a4399d2c9d1a448947fc1cf6201615a2f9f6a2507bd1d468d3272478"
+    },
+    {
+      "path": "2mm__print_array.bc",
+      "benchmark": "2mm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "8181f4baf1b2062f6b1efd9cd2fd1e64711c531399785c6fd68a1bd7857592cc"
+    },
+    {
+      "path": "3mm__init_array.bc",
+      "benchmark": "3mm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "14f7194fcbe5bf1bdfb3041b8bed1479ba901c8f2af4079435923e8010c37890"
+    },
+    {
+      "path": "3mm__kernel_3mm.bc",
+      "benchmark": "3mm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "e6dd6784f44c229c4567abbca3a77fc26e92b7675d2c5d7dd83930700734f720"
+    },
+    {
+      "path": "3mm__main.bc",
+      "benchmark": "3mm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "070edfb58f62067a7ed3e9962f720b82170bfa65a3e6f5708c0a5b0cb707b8b0"
+    },
+    {
+      "path": "3mm__print_array.bc",
+      "benchmark": "3mm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "93f18bfd2df84ba8a5c1adff05486e8ef58308060c6ee9a8f0230fdfdc142a95"
+    },
+    {
+      "path": "adi__init_array.bc",
+      "benchmark": "adi",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "51af703fecbb27c52534a834b969513ba8562dc4d3405d6185cf13ab65ad2aac"
+    },
+    {
+      "path": "adi__kernel_adi.bc",
+      "benchmark": "adi",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "3f5059ae76fa0f643dde36480ad9392517f7dec278c33f3505b50da99002a546"
+    },
+    {
+      "path": "adi__main.bc",
+      "benchmark": "adi",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "a98bc39b1d936b383372fbc8969611534d13315eecd48bfcf97eaf61797af045"
+    },
+    {
+      "path": "adi__print_array.bc",
+      "benchmark": "adi",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "a0be3a323880f42111565fb2a1882f69cd0409574be6e3dbdce0e136f0d49be0"
+    },
+    {
+      "path": "atax__init_array.bc",
+      "benchmark": "atax",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "2ccd763f479bde3b50b02a6788295df0f06915ed4aa1a543ccb3bc2ff84a5676"
+    },
+    {
+      "path": "atax__kernel_atax.bc",
+      "benchmark": "atax",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ca2d4af60fa3bab07caa15efeebcd6b34e2397810d89c02acda88abc5432ccee"
+    },
+    {
+      "path": "atax__main.bc",
+      "benchmark": "atax",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "393d22faa301c43d4e6148655224c20662618a1a5a24bb9af96539b3411f4a50"
+    },
+    {
+      "path": "atax__print_array.bc",
+      "benchmark": "atax",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "301b80e03b9ad92f6087e1d6345bdbb69f2c23c61698fe618dea47b0248f419a"
+    },
+    {
+      "path": "bicg__init_array.bc",
+      "benchmark": "bicg",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "6c6f5501088115730560c0629424b8ee92d6708e027464ad9807f8d8cb13aed7"
+    },
+    {
+      "path": "bicg__kernel_bicg.bc",
+      "benchmark": "bicg",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "65e7c40f085b4bee5fddf1b997266018e34fc2b92a646590e2749fbe7e4650f3"
+    },
+    {
+      "path": "bicg__main.bc",
+      "benchmark": "bicg",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "babd8c7bde4ff0fcbc7ea21b5caf1c11598254cefd486c4a8e393ed06db61c37"
+    },
+    {
+      "path": "bicg__print_array.bc",
+      "benchmark": "bicg",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ff18289c171542739e4907be41a2c31706af79c7b5c303c73ffdaef629f4f290"
+    },
+    {
+      "path": "cholesky__init_array.bc",
+      "benchmark": "cholesky",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "9fcc1a020d0993501750d5a8bfde4e5eca1264a2eedc02a307fba1cae64ffda8"
+    },
+    {
+      "path": "cholesky__kernel_cholesky.bc",
+      "benchmark": "cholesky",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "8eec38f5ecde1ac1c60532203e62465da9d2add111980dc0810554d575cb2613"
+    },
+    {
+      "path": "cholesky__main.bc",
+      "benchmark": "cholesky",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "e7e6bfed65fc49f7355237eab298c9a76a5436f625e7005673580a2a7f787264"
+    },
+    {
+      "path": "cholesky__print_array.bc",
+      "benchmark": "cholesky",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "a0efc5c962d49d9982ea28781740ac0ab597539f26c23435624e61136840ce14"
+    },
+    {
+      "path": "correlation__init_array.bc",
+      "benchmark": "correlation",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "736cf7c7fffa41ad90e0215b19144b72b9f80a75e481d6069c2ac36b14720220"
+    },
+    {
+      "path": "correlation__kernel_correlation.bc",
+      "benchmark": "correlation",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "b97e8bca98f4bbb496b1d9f5aa065403f0502efbdece31a2cc6caf4e1bfb416c"
+    },
+    {
+      "path": "correlation__main.bc",
+      "benchmark": "correlation",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "57b41aa5c90e8dad8081e28ea3c90139c9ec5928eb7c8ada8afd3f1838f05ada"
+    },
+    {
+      "path": "correlation__print_array.bc",
+      "benchmark": "correlation",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "81da9729c1c20b5ab7c654359cf2e977ede523ec23a9e3102fceb3c352e5aac2"
+    },
+    {
+      "path": "covariance__init_array.bc",
+      "benchmark": "covariance",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "750bd07aef58020950331e95079ef170b27cd8101c579740e2929b939bc23eb0"
+    },
+    {
+      "path": "covariance__kernel_covariance.bc",
+      "benchmark": "covariance",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "b59e0fd0209f5b10c3ec27acc515ba25227d556ebc5cccb9bac3efb2048698eb"
+    },
+    {
+      "path": "covariance__main.bc",
+      "benchmark": "covariance",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "613a024df13c9bcdf27250bda4bf6338b903e0623801487cdc6f7932dfec0052"
+    },
+    {
+      "path": "covariance__print_array.bc",
+      "benchmark": "covariance",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "c37d31e0b5612d088eec5415c49852ac7d52dcdb10679333afc1768625c4eaca"
+    },
+    {
+      "path": "deriche__init_array.bc",
+      "benchmark": "deriche",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "e30ebe3aa5b270363530578595e65faee53c3ac4aa2be9dcc78e90f955f7ff3d"
+    },
+    {
+      "path": "deriche__kernel_deriche.bc",
+      "benchmark": "deriche",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "e36a50b548b6db855667cec1389a2b5580e9063cc2954e6af670680300828464"
+    },
+    {
+      "path": "deriche__main.bc",
+      "benchmark": "deriche",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "6260c4bc799af5d9681a820d8b14b66b5f2f44b6e08c8819ebf5cc9c410ee75b"
+    },
+    {
+      "path": "deriche__print_array.bc",
+      "benchmark": "deriche",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ab6f971d38d7a725cec4c4f474dfdf1ca6c4b74788d2a6f632459a8874c51c44"
+    },
+    {
+      "path": "doitgen__init_array.bc",
+      "benchmark": "doitgen",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "bd505bb2a4a85c0006a7d56102252a98e09d5ef8cf2c8ca144e5af706e2440d0"
+    },
+    {
+      "path": "doitgen__kernel_doitgen.bc",
+      "benchmark": "doitgen",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "2386ce7627f3bbe306ff1f48bc16882f741e41db756f60cec614e059e7a26024"
+    },
+    {
+      "path": "doitgen__main.bc",
+      "benchmark": "doitgen",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "4c2eca7540f72e9319d3f1f3718d543bbe6a50bdab354dc8285311dadf0f83ff"
+    },
+    {
+      "path": "doitgen__print_array.bc",
+      "benchmark": "doitgen",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "d8c32c4b1f0bad8427bd63cfaef340bd6927a3857384428f79481fce5c51a39f"
+    },
+    {
+      "path": "durbin__init_array.bc",
+      "benchmark": "durbin",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "aab5571bc63d359fe94b31457edf290c50276ca46b8e2d0b8eb587ad3ced5529"
+    },
+    {
+      "path": "durbin__kernel_durbin.bc",
+      "benchmark": "durbin",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "2bed9a6e337203c1c1490fb8f2e33d5e53067bf57c035f3a940099ed5747c15f"
+    },
+    {
+      "path": "durbin__main.bc",
+      "benchmark": "durbin",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "1167c89273b9ca272c5ba36c7cacd3a9343b4124fe9b64a7ac6c1fc35c530c52"
+    },
+    {
+      "path": "durbin__print_array.bc",
+      "benchmark": "durbin",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "3f6d05ad750f052293321f824b6284b56d9828970670453dcb9bbdd50b47d887"
+    },
+    {
+      "path": "fdtd-2d__init_array.bc",
+      "benchmark": "fdtd-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "a1c1c768f754ccfa8b5f27f33d7f42e72ae3bb142b215e784e6a7ae15e8f23c5"
+    },
+    {
+      "path": "fdtd-2d__kernel_fdtd_2d.bc",
+      "benchmark": "fdtd-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "9fe120ca441b3cae5edea2a7576f8907be6fcaf465b44ea4ae98641826513f31"
+    },
+    {
+      "path": "fdtd-2d__main.bc",
+      "benchmark": "fdtd-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "3d9790027ccb9bcbdde96943b85afee3784896efef27300f66b42289af248760"
+    },
+    {
+      "path": "fdtd-2d__print_array.bc",
+      "benchmark": "fdtd-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "1a82b5568f88a16228261b52682f4c7b21834ad703d9a47de934b3725d737ca8"
+    },
+    {
+      "path": "floyd-warshall__init_array.bc",
+      "benchmark": "floyd-warshall",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "fb9377734385544cf876fe8b7f564d0b50f5617977367817b713a2f26b258f19"
+    },
+    {
+      "path": "floyd-warshall__kernel_floyd_warshall.bc",
+      "benchmark": "floyd-warshall",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "7f2398dd8c0d6baec7d9ee79bf6a8b1d565ca407d7599bd9670ac83904b2c763"
+    },
+    {
+      "path": "floyd-warshall__main.bc",
+      "benchmark": "floyd-warshall",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ec68346f509d6095321e0d75f177f3d3e6c2fc0e460c3ae49d279ee9f8aa0eae"
+    },
+    {
+      "path": "floyd-warshall__print_array.bc",
+      "benchmark": "floyd-warshall",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "139d2712c3abcb7b7b1bbedad17645db450308803330c8fdce5a21e8bbd592e9"
+    },
+    {
+      "path": "gemm__init_array.bc",
+      "benchmark": "gemm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ad8cf056dddd6be7b4e6413efe30d60d529adfb8780f699d5a18a0e50b889d8a"
+    },
+    {
+      "path": "gemm__kernel_gemm.bc",
+      "benchmark": "gemm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "0e5d78fa9961aeb3387e39534f1f9196330c3f820bdcb710cd5f59214f04c0b5"
+    },
+    {
+      "path": "gemm__main.bc",
+      "benchmark": "gemm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "42dcc4019b0ae9f811da44642c772d7b810a352b16c0c4cff004ef3dad8f87c4"
+    },
+    {
+      "path": "gemm__print_array.bc",
+      "benchmark": "gemm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "4e6c4be4f20c0a977bb61ff3971d30d2ed16ca8c42d16825ac208476007cf4cd"
+    },
+    {
+      "path": "gemver__init_array.bc",
+      "benchmark": "gemver",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "bba5816bd98b7e4cb8c2356744b3f7241a14e6d6aa97b733ab7cfc66a6248bfa"
+    },
+    {
+      "path": "gemver__kernel_gemver.bc",
+      "benchmark": "gemver",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "6bd98dc754defa418f1281d5946d34ad9e07643389a0280f32dad28ad2d444be"
+    },
+    {
+      "path": "gemver__main.bc",
+      "benchmark": "gemver",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "76037e1da6783459162908031c9ba5d263ce3e9eeda160fdcb8c8c57976ab005"
+    },
+    {
+      "path": "gemver__print_array.bc",
+      "benchmark": "gemver",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "b8e11837984cc3370b9b908442aba04274e437e0b0201c66dfa32394f8a53952"
+    },
+    {
+      "path": "gesummv__init_array.bc",
+      "benchmark": "gesummv",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "fb230a93170709bfc0c9e4f0bcad764767b69133168e81a2d915794f68f095c5"
+    },
+    {
+      "path": "gesummv__kernel_gesummv.bc",
+      "benchmark": "gesummv",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "02d73f6fb7c72c9a6c45421b99e61f0baa090ed7039f390d63b488439c905b47"
+    },
+    {
+      "path": "gesummv__main.bc",
+      "benchmark": "gesummv",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "0736fce21c069a2c3bcdacb36f181cf0b2ae83a82f451c3723138e289f05e99e"
+    },
+    {
+      "path": "gesummv__print_array.bc",
+      "benchmark": "gesummv",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ad46a515595815accc8bfb278ac4caa913171966e1704bec59f1ea6c04e16ce8"
+    },
+    {
+      "path": "gramschmidt__init_array.bc",
+      "benchmark": "gramschmidt",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "d1aee31901df9e43425207346f7a117ba9826b5ee891117ff8fdcecfc07c2d26"
+    },
+    {
+      "path": "gramschmidt__kernel_gramschmidt.bc",
+      "benchmark": "gramschmidt",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "d2a2951f7bedeecedc3ffb209e472b399d23d202b3f242eb67b7fcfb2957981d"
+    },
+    {
+      "path": "gramschmidt__main.bc",
+      "benchmark": "gramschmidt",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "b12706429e5e7c27a567c860db0352194ac0f99bf8083e04ba50054a7e80c26b"
+    },
+    {
+      "path": "gramschmidt__print_array.bc",
+      "benchmark": "gramschmidt",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "4eba301fc91da5bb3f4887f7548e239470f212cbe0adda0b94a7c223e5acd264"
+    },
+    {
+      "path": "heat-3d__init_array.bc",
+      "benchmark": "heat-3d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "c9b301f09b6a18097615b06b7b3eb809a1b4cc8b09b629c54c70fdc63f95c756"
+    },
+    {
+      "path": "heat-3d__kernel_heat_3d.bc",
+      "benchmark": "heat-3d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "6a8ce48793aaa40603600365f7eaabbf060e3ce7c96e4f87b0925dd408672740"
+    },
+    {
+      "path": "heat-3d__main.bc",
+      "benchmark": "heat-3d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "c6d8e10c81b5ddc8a5eec27fe4442218ae1a74578657b56b6e41ba98c9300648"
+    },
+    {
+      "path": "heat-3d__print_array.bc",
+      "benchmark": "heat-3d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "20727c4877a12226eb2450688e6cfb370628669ba7aeaf41c01c6f4ff867a974"
+    },
+    {
+      "path": "jacobi-1d__init_array.bc",
+      "benchmark": "jacobi-1d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ded9ab468df76d46622ecfa7cae349b0062c5647bd4ef42bf3855dfc0e233ae1"
+    },
+    {
+      "path": "jacobi-1d__kernel_jacobi_1d.bc",
+      "benchmark": "jacobi-1d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "4e2af3cc0b6d178148fbe7272fc9869bf66075d60705584cd565900175eaf734"
+    },
+    {
+      "path": "jacobi-1d__main.bc",
+      "benchmark": "jacobi-1d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "e2f235f2bba5087b5bce6e398373db43422267aa1470c87e76a2ebf54396338f"
+    },
+    {
+      "path": "jacobi-1d__print_array.bc",
+      "benchmark": "jacobi-1d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "01e7cda54f8e1d4b162548a46e851b6bcac8b7dfacc8303f3ff5a41791a4eef7"
+    },
+    {
+      "path": "jacobi-2d__init_array.bc",
+      "benchmark": "jacobi-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "8d1ff2a02b6fc3a4e90bd0a48f9b674ea58da45341c45bfe2792610373551931"
+    },
+    {
+      "path": "jacobi-2d__kernel_jacobi_2d.bc",
+      "benchmark": "jacobi-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "7edea9aa45cca79f0992030b09db9232b17853312e129a878e937daadd3d97ce"
+    },
+    {
+      "path": "jacobi-2d__main.bc",
+      "benchmark": "jacobi-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "b68af6861f19850c2ff3e3b4345c88cb569fd32b6906722d757f0d355a460c39"
+    },
+    {
+      "path": "jacobi-2d__print_array.bc",
+      "benchmark": "jacobi-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "6f52f8f26f8fd2f680134d8e631d50e262d8cfa3499d4f808bae63e7f125088a"
+    },
+    {
+      "path": "lu__init_array.bc",
+      "benchmark": "lu",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "30d2315689b3dcde3cdd0f37c89289e755d2fed77dd8b044b9faafe3281c7ab0"
+    },
+    {
+      "path": "lu__kernel_lu.bc",
+      "benchmark": "lu",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "4f0897ef931f4e0daf91639706a7d412d479947844d89528378ab8c1e3f75917"
+    },
+    {
+      "path": "lu__main.bc",
+      "benchmark": "lu",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "21240ac2cc53949b4c38627a96cc6b2236f4a079cc20da5578ff51106443362e"
+    },
+    {
+      "path": "lu__print_array.bc",
+      "benchmark": "lu",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "97fe858ce8b6762a70a103e7c52b2592782b4bfa6a075eab9a0ab6df9b114b7e"
+    },
+    {
+      "path": "ludcmp__init_array.bc",
+      "benchmark": "ludcmp",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "8a35cc6778599616fdb42a201a04c14fabf2ab10ce3b065f0b8d0c2e36b85104"
+    },
+    {
+      "path": "ludcmp__kernel_ludcmp.bc",
+      "benchmark": "ludcmp",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "cfbe4e1cf3ee7130e2a9287087e1df8a6aa1681cd24d1df1acc1529d3749a958"
+    },
+    {
+      "path": "ludcmp__main.bc",
+      "benchmark": "ludcmp",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "16a15355d08b7e939724b77fee432d32cc2984b496d3a05b1396d22b13dc35bd"
+    },
+    {
+      "path": "ludcmp__print_array.bc",
+      "benchmark": "ludcmp",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "f421b8d775117deeac028dd6c39e4cabfc12a8db37209c1a6970aef4984bf74c"
+    },
+    {
+      "path": "mvt__init_array.bc",
+      "benchmark": "mvt",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "dc96c726f56f62b956730a907255854569c5eb9183ed1c167284930c9c1e402c"
+    },
+    {
+      "path": "mvt__kernel_mvt.bc",
+      "benchmark": "mvt",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "b4ded6c64c610bf31396d8a476375f985a984e98e2cb97eea4b8a212790aed4b"
+    },
+    {
+      "path": "mvt__main.bc",
+      "benchmark": "mvt",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ccf0115b025ec1c8b4f2b7bf841b27e2db4a3682c03d9a8c51d12e85c9de6f5a"
+    },
+    {
+      "path": "mvt__print_array.bc",
+      "benchmark": "mvt",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "61e0bb2a84de41328c627dee4b6439ce105bd12f5c41a4fb92f8bde39adc6c57"
+    },
+    {
+      "path": "nussinov__init_array.bc",
+      "benchmark": "nussinov",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "2f3ab82b22c70afdf5ac2fe26b719218ffcdaa7f6af3375fe634d3ef34422d94"
+    },
+    {
+      "path": "nussinov__kernel_nussinov.bc",
+      "benchmark": "nussinov",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "7b5e1511adddeaed396c76ce25c5cf09939ac0a8206256a5ea11b186f6d5c45e"
+    },
+    {
+      "path": "nussinov__main.bc",
+      "benchmark": "nussinov",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "b37583de7b573934d28be440f5873ead6ad9f457a0fc46a9229e1a72bf1395d9"
+    },
+    {
+      "path": "nussinov__print_array.bc",
+      "benchmark": "nussinov",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "0c5f2ae244352db280574ca63623a6f62f0a1c01f981d77f631cef92732fae03"
+    },
+    {
+      "path": "seidel-2d__init_array.bc",
+      "benchmark": "seidel-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "eaec036096313d7fb7b1c5e5c2881863436667dbe9c0e291e3b8708eff436a2d"
+    },
+    {
+      "path": "seidel-2d__kernel_seidel_2d.bc",
+      "benchmark": "seidel-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "5a6bb7bdcef6cd9efa2636cd8e9b7f91687e5c0d8a7466b8d06dedc6ba6c1b3e"
+    },
+    {
+      "path": "seidel-2d__main.bc",
+      "benchmark": "seidel-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "7a8eef158dcb8ce347190f74d329ac046e620bfe518a2df3c6e3936f2a2c3f81"
+    },
+    {
+      "path": "seidel-2d__print_array.bc",
+      "benchmark": "seidel-2d",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "a8996c191eb25e878097197d97d130425341e9f0789b9f415165ce4cf0cf3eb9"
+    },
+    {
+      "path": "symm__init_array.bc",
+      "benchmark": "symm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "9448743fd5aa8710de5fb39764f3d48de7a5afacbc3dd1ce4cd5698ca807d5df"
+    },
+    {
+      "path": "symm__kernel_symm.bc",
+      "benchmark": "symm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "0d9152067ee83195a94ad49e942efeb182ea2ff49d1195df69bcf343d054f3cb"
+    },
+    {
+      "path": "symm__main.bc",
+      "benchmark": "symm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "4f6168ba1174f7087c052444676c33f9f5f5ff4f4731caab31fd271169887528"
+    },
+    {
+      "path": "symm__print_array.bc",
+      "benchmark": "symm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "5f9bc212306b5353ea0f02217ff8ab316955cf789b56a2d2d0cd398de5a72034"
+    },
+    {
+      "path": "syr2k__init_array.bc",
+      "benchmark": "syr2k",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "e8f95c5cc24eea38630fca11e203e52531322bc7a681be25455e19309dd1fd79"
+    },
+    {
+      "path": "syr2k__kernel_syr2k.bc",
+      "benchmark": "syr2k",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "7598fe0e789c453ff54217f2a4e7ec038be80d51b39ccbb75f895e8148a6764c"
+    },
+    {
+      "path": "syr2k__main.bc",
+      "benchmark": "syr2k",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "5623d3dcd6cc992dae3be68e9082bb981611f23b59e02f2e8785e658568d61a1"
+    },
+    {
+      "path": "syr2k__print_array.bc",
+      "benchmark": "syr2k",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "a9d401dfeda080517a7f47038a67322d9c39f44bf98f8c590395cab8c343787c"
+    },
+    {
+      "path": "syrk__init_array.bc",
+      "benchmark": "syrk",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "660a0385156f02c66f82b814c7a4a3a3d24c79b7736fac521abe8f85e2d5b7a6"
+    },
+    {
+      "path": "syrk__kernel_syrk.bc",
+      "benchmark": "syrk",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "885fb185ae3d8129bb4ec617024d6fdc1e434d10494b4e29354d0db07b1fafbe"
+    },
+    {
+      "path": "syrk__main.bc",
+      "benchmark": "syrk",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "8049b69efb5fc62c27aa3e3f1d691c30914e73064cb3da65fc22d28ff17ae47b"
+    },
+    {
+      "path": "syrk__print_array.bc",
+      "benchmark": "syrk",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "9c5c2f183010cd2e2edeb0cf24c13ece0aeced9a1c761b00f795c050ab4b57ec"
+    },
+    {
+      "path": "trisolv__init_array.bc",
+      "benchmark": "trisolv",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "c34dd19be3765973f0a7d43e86dcdbf60517a589b56c002532ff69598cf37f34"
+    },
+    {
+      "path": "trisolv__kernel_trisolv.bc",
+      "benchmark": "trisolv",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "fe862a82b426a0811cde0c4e29f906b58f5479ef10fbbc24c57d603113871c86"
+    },
+    {
+      "path": "trisolv__main.bc",
+      "benchmark": "trisolv",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "a447e625058273d6f30f0d81e2e796d0d9dfa90b0ea9156c9d98db77697f9125"
+    },
+    {
+      "path": "trisolv__print_array.bc",
+      "benchmark": "trisolv",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "6409f70c71843f74a1d0e3e4358e01b83a8ff895c412efc322b725cc99f2b9f4"
+    },
+    {
+      "path": "trmm__init_array.bc",
+      "benchmark": "trmm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "8a56a057b514673078cdacd966ab6fe21da8646bea66acd8257d174b070d9c47"
+    },
+    {
+      "path": "trmm__kernel_trmm.bc",
+      "benchmark": "trmm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "44da0ccafa92d05288a8775120e6e9868c4023afe46e69f298366510542b2cf3"
+    },
+    {
+      "path": "trmm__main.bc",
+      "benchmark": "trmm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "ec7573e99bc36f4b3f03d62a4d7f4e120b487aa43658246b9bf9c179add7fb20"
+    },
+    {
+      "path": "trmm__print_array.bc",
+      "benchmark": "trmm",
+      "family": "polybench",
+      "split": "polybench",
+      "sha256": "0d241b5f9b6dd462e0612eb8174258cc75bdd397f237a0bb36c763a185fd9ac9"
+    }
+  ]
+}

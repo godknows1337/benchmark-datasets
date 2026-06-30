@@ -1,0 +1,77 @@
+; ModuleID = '/xxx/compiler_gym/llvm-v0/benchmark/github-v0/contents/github-v0/21225.bc'
+source_filename = "-"
+target datalayout = "e-i64:64-i128:128-v16:16-v32:32-n16:32:64"
+target triple = "nvptx64-nvidia-nvcl"
+
+%struct.S7 = type { i64, i64, i64, i64, i64, i64, i64, i64, i64 }
+
+; Function Attrs: norecurse nounwind readnone
+define i32 @func_1(%struct.S7* nocapture readnone %0) local_unnamed_addr #0 {
+  ret i32 -1
+}
+
+; Function Attrs: convergent noinline nounwind
+define spir_kernel void @entry(i64 addrspace(1)* nocapture %0, i32 addrspace(1)* nocapture readnone %1) local_unnamed_addr #1 !kernel_arg_addr_space !4 !kernel_arg_access_qual !5 !kernel_arg_type !6 !kernel_arg_base_type !6 !kernel_arg_type_qual !7 {
+  %3 = tail call i64 @get_global_id(i32 0) #3
+  %4 = tail call i64 @get_global_id(i32 1) #3
+  %5 = tail call i64 @get_global_id(i32 2) #3
+  %6 = tail call i64 @get_local_id(i32 0) #3
+  %7 = tail call i64 @get_local_id(i32 1) #3
+  %8 = tail call i64 @get_local_id(i32 2) #3
+  %9 = tail call i64 @get_group_id(i32 0) #3
+  %10 = tail call i64 @get_group_id(i32 1) #3
+  %11 = tail call i64 @get_group_id(i32 2) #3
+  tail call void @barrier(i32 3) #3
+  tail call void @barrier(i32 3) #3
+  %12 = tail call i64 @get_global_id(i32 2) #3
+  %13 = tail call i64 @get_global_size(i32 1) #3
+  %14 = mul i64 %13, %12
+  %15 = tail call i64 @get_global_id(i32 1) #3
+  %16 = add i64 %14, %15
+  %17 = tail call i64 @get_global_size(i32 0) #3
+  %18 = mul i64 %16, %17
+  %19 = tail call i64 @get_global_id(i32 0) #3
+  %20 = add i64 %18, %19
+  %21 = and i64 %20, 4294967295
+  %22 = getelementptr inbounds i64, i64 addrspace(1)* %0, i64 %21
+  store i64 0, i64 addrspace(1)* %22, align 8, !tbaa !8
+  ret void
+}
+
+; Function Attrs: convergent
+declare i64 @get_global_id(i32) local_unnamed_addr #2
+
+; Function Attrs: convergent
+declare i64 @get_local_id(i32) local_unnamed_addr #2
+
+; Function Attrs: convergent
+declare i64 @get_group_id(i32) local_unnamed_addr #2
+
+; Function Attrs: convergent
+declare void @barrier(i32) local_unnamed_addr #2
+
+; Function Attrs: convergent
+declare i64 @get_global_size(i32) local_unnamed_addr #2
+
+attributes #0 = { norecurse nounwind readnone "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-jump-tables"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-features"="-satom" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #1 = { convergent noinline nounwind "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-jump-tables"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-features"="-satom" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #2 = { convergent "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-features"="-satom" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #3 = { convergent nounwind }
+
+!nvvm.annotations = !{!0}
+!llvm.module.flags = !{!1}
+!opencl.ocl.version = !{!2}
+!llvm.ident = !{!3}
+
+!0 = !{void (i64 addrspace(1)*, i32 addrspace(1)*)* @entry, !"kernel", i32 1}
+!1 = !{i32 1, !"wchar_size", i32 4}
+!2 = !{i32 1, i32 0}
+!3 = !{!"clang version 6.0.0 (tags/RELEASE_600/final)"}
+!4 = !{i32 1, i32 1}
+!5 = !{!"none", !"none"}
+!6 = !{!"ulong*", !"int*"}
+!7 = !{!"", !""}
+!8 = !{!9, !9, i64 0}
+!9 = !{!"long", !10, i64 0}
+!10 = !{!"omnipotent char", !11, i64 0}
+!11 = !{!"Simple C/C++ TBAA"}

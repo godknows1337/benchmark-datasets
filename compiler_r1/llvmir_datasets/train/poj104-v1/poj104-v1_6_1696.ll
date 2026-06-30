@@ -1,0 +1,317 @@
+; ModuleID = '/home/haolin/project/compilerautotuning/llvmdataset/10.0.0/poj104/6/1696.bc'
+source_filename = "-"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+%"class.std::ios_base::Init" = type { i8 }
+
+@_ZStL8__ioinit = internal global %"class.std::ios_base::Init" zeroinitializer, align 1
+@__dso_handle = external hidden global i8
+@.str = private unnamed_addr constant [3 x i8] c"%d\00", align 1
+@.str.1 = private unnamed_addr constant [6 x i8] c"%d %d\00", align 1
+@.str.2 = private unnamed_addr constant [4 x i8] c"%d\0A\00", align 1
+@llvm.global_ctors = appending global [1 x { i32, void ()*, i8* }] [{ i32, void ()*, i8* } { i32 65535, void ()* @_GLOBAL__sub_I__, i8* null }]
+
+; Function Attrs: uwtable
+define internal void @__cxx_global_var_init() #0 section ".text.startup" {
+entry:
+  call void @_ZNSt8ios_base4InitC1Ev(%"class.std::ios_base::Init"* @_ZStL8__ioinit)
+  %0 = call i32 @__cxa_atexit(void (i8*)* bitcast (void (%"class.std::ios_base::Init"*)* @_ZNSt8ios_base4InitD1Ev to void (i8*)*), i8* getelementptr inbounds (%"class.std::ios_base::Init", %"class.std::ios_base::Init"* @_ZStL8__ioinit, i32 0, i32 0), i8* @__dso_handle) #3
+  ret void
+}
+
+declare dso_local void @_ZNSt8ios_base4InitC1Ev(%"class.std::ios_base::Init"*) unnamed_addr #1
+
+; Function Attrs: nounwind
+declare dso_local void @_ZNSt8ios_base4InitD1Ev(%"class.std::ios_base::Init"*) unnamed_addr #2
+
+; Function Attrs: nounwind
+declare dso_local i32 @__cxa_atexit(void (i8*)*, i8*, i8*) #3
+
+; Function Attrs: norecurse uwtable
+define dso_local i32 @main() #4 {
+entry:
+  %retval = alloca i32, align 4
+  %k = alloca i32, align 4
+  %m = alloca i32, align 4
+  %n = alloca i32, align 4
+  %sz = alloca [100 x [100 x i32]], align 16
+  %sum = alloca [100 x i32], align 16
+  %i = alloca i32, align 4
+  %j = alloca i32, align 4
+  %a = alloca i32, align 4
+  %b = alloca i32, align 4
+  %c = alloca i32, align 4
+  %d = alloca i32, align 4
+  %e = alloca i32, align 4
+  store i32 0, i32* %retval, align 4
+  %0 = bitcast i32* %k to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %0) #3
+  %1 = bitcast i32* %m to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %1) #3
+  %2 = bitcast i32* %n to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %2) #3
+  %3 = bitcast [100 x [100 x i32]]* %sz to i8*
+  call void @llvm.lifetime.start.p0i8(i64 40000, i8* %3) #3
+  %4 = bitcast [100 x i32]* %sum to i8*
+  call void @llvm.lifetime.start.p0i8(i64 400, i8* %4) #3
+  %5 = bitcast i32* %i to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %5) #3
+  %6 = bitcast i32* %j to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %6) #3
+  %7 = bitcast i32* %a to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %7) #3
+  %8 = bitcast i32* %b to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %8) #3
+  %9 = bitcast i32* %c to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %9) #3
+  %10 = bitcast i32* %d to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %10) #3
+  %11 = bitcast i32* %e to i8*
+  call void @llvm.lifetime.start.p0i8(i64 4, i8* %11) #3
+  store i32 0, i32* %b, align 4, !tbaa !2
+  store i32 0, i32* %c, align 4, !tbaa !2
+  store i32 0, i32* %d, align 4, !tbaa !2
+  store i32 0, i32* %e, align 4, !tbaa !2
+  %call = call i32 (i8*, ...) @__isoc99_scanf(i8* getelementptr inbounds ([3 x i8], [3 x i8]* @.str, i64 0, i64 0), i32* %k)
+  store i32 0, i32* %a, align 4, !tbaa !2
+  br label %for.cond
+
+for.cond:                                         ; preds = %for.inc50, %entry
+  %12 = load i32, i32* %a, align 4, !tbaa !2
+  %13 = load i32, i32* %k, align 4, !tbaa !2
+  %cmp = icmp slt i32 %12, %13
+  br i1 %cmp, label %for.body, label %for.end52
+
+for.body:                                         ; preds = %for.cond
+  %call1 = call i32 (i8*, ...) @__isoc99_scanf(i8* getelementptr inbounds ([6 x i8], [6 x i8]* @.str.1, i64 0, i64 0), i32* %m, i32* %n)
+  store i32 0, i32* %i, align 4, !tbaa !2
+  br label %for.cond2
+
+for.cond2:                                        ; preds = %for.inc11, %for.body
+  %14 = load i32, i32* %i, align 4, !tbaa !2
+  %15 = load i32, i32* %m, align 4, !tbaa !2
+  %cmp3 = icmp slt i32 %14, %15
+  br i1 %cmp3, label %for.body4, label %for.end13
+
+for.body4:                                        ; preds = %for.cond2
+  store i32 0, i32* %j, align 4, !tbaa !2
+  br label %for.cond5
+
+for.cond5:                                        ; preds = %for.inc, %for.body4
+  %16 = load i32, i32* %j, align 4, !tbaa !2
+  %17 = load i32, i32* %n, align 4, !tbaa !2
+  %cmp6 = icmp slt i32 %16, %17
+  br i1 %cmp6, label %for.body7, label %for.end
+
+for.body7:                                        ; preds = %for.cond5
+  %18 = load i32, i32* %i, align 4, !tbaa !2
+  %idxprom = sext i32 %18 to i64
+  %arrayidx = getelementptr inbounds [100 x [100 x i32]], [100 x [100 x i32]]* %sz, i64 0, i64 %idxprom
+  %19 = load i32, i32* %j, align 4, !tbaa !2
+  %idxprom8 = sext i32 %19 to i64
+  %arrayidx9 = getelementptr inbounds [100 x i32], [100 x i32]* %arrayidx, i64 0, i64 %idxprom8
+  %call10 = call i32 (i8*, ...) @__isoc99_scanf(i8* getelementptr inbounds ([3 x i8], [3 x i8]* @.str, i64 0, i64 0), i32* %arrayidx9)
+  br label %for.inc
+
+for.inc:                                          ; preds = %for.body7
+  %20 = load i32, i32* %j, align 4, !tbaa !2
+  %inc = add nsw i32 %20, 1
+  store i32 %inc, i32* %j, align 4, !tbaa !2
+  br label %for.cond5
+
+for.end:                                          ; preds = %for.cond5
+  br label %for.inc11
+
+for.inc11:                                        ; preds = %for.end
+  %21 = load i32, i32* %i, align 4, !tbaa !2
+  %inc12 = add nsw i32 %21, 1
+  store i32 %inc12, i32* %i, align 4, !tbaa !2
+  br label %for.cond2
+
+for.end13:                                        ; preds = %for.cond2
+  store i32 0, i32* %j, align 4, !tbaa !2
+  br label %for.cond14
+
+for.cond14:                                       ; preds = %for.inc25, %for.end13
+  %22 = load i32, i32* %j, align 4, !tbaa !2
+  %23 = load i32, i32* %n, align 4, !tbaa !2
+  %cmp15 = icmp slt i32 %22, %23
+  br i1 %cmp15, label %for.body16, label %for.end27
+
+for.body16:                                       ; preds = %for.cond14
+  %24 = load i32, i32* %b, align 4, !tbaa !2
+  %arrayidx17 = getelementptr inbounds [100 x [100 x i32]], [100 x [100 x i32]]* %sz, i64 0, i64 0
+  %25 = load i32, i32* %j, align 4, !tbaa !2
+  %idxprom18 = sext i32 %25 to i64
+  %arrayidx19 = getelementptr inbounds [100 x i32], [100 x i32]* %arrayidx17, i64 0, i64 %idxprom18
+  %26 = load i32, i32* %arrayidx19, align 4, !tbaa !2
+  %add = add nsw i32 %24, %26
+  store i32 %add, i32* %b, align 4, !tbaa !2
+  %27 = load i32, i32* %c, align 4, !tbaa !2
+  %28 = load i32, i32* %m, align 4, !tbaa !2
+  %sub = sub nsw i32 %28, 1
+  %idxprom20 = sext i32 %sub to i64
+  %arrayidx21 = getelementptr inbounds [100 x [100 x i32]], [100 x [100 x i32]]* %sz, i64 0, i64 %idxprom20
+  %29 = load i32, i32* %j, align 4, !tbaa !2
+  %idxprom22 = sext i32 %29 to i64
+  %arrayidx23 = getelementptr inbounds [100 x i32], [100 x i32]* %arrayidx21, i64 0, i64 %idxprom22
+  %30 = load i32, i32* %arrayidx23, align 4, !tbaa !2
+  %add24 = add nsw i32 %27, %30
+  store i32 %add24, i32* %c, align 4, !tbaa !2
+  br label %for.inc25
+
+for.inc25:                                        ; preds = %for.body16
+  %31 = load i32, i32* %j, align 4, !tbaa !2
+  %inc26 = add nsw i32 %31, 1
+  store i32 %inc26, i32* %j, align 4, !tbaa !2
+  br label %for.cond14
+
+for.end27:                                        ; preds = %for.cond14
+  store i32 1, i32* %i, align 4, !tbaa !2
+  br label %for.cond28
+
+for.cond28:                                       ; preds = %for.inc42, %for.end27
+  %32 = load i32, i32* %i, align 4, !tbaa !2
+  %33 = load i32, i32* %m, align 4, !tbaa !2
+  %sub29 = sub nsw i32 %33, 1
+  %cmp30 = icmp slt i32 %32, %sub29
+  br i1 %cmp30, label %for.body31, label %for.end44
+
+for.body31:                                       ; preds = %for.cond28
+  %34 = load i32, i32* %d, align 4, !tbaa !2
+  %35 = load i32, i32* %i, align 4, !tbaa !2
+  %idxprom32 = sext i32 %35 to i64
+  %arrayidx33 = getelementptr inbounds [100 x [100 x i32]], [100 x [100 x i32]]* %sz, i64 0, i64 %idxprom32
+  %arrayidx34 = getelementptr inbounds [100 x i32], [100 x i32]* %arrayidx33, i64 0, i64 0
+  %36 = load i32, i32* %arrayidx34, align 16, !tbaa !2
+  %add35 = add nsw i32 %34, %36
+  store i32 %add35, i32* %d, align 4, !tbaa !2
+  %37 = load i32, i32* %e, align 4, !tbaa !2
+  %38 = load i32, i32* %i, align 4, !tbaa !2
+  %idxprom36 = sext i32 %38 to i64
+  %arrayidx37 = getelementptr inbounds [100 x [100 x i32]], [100 x [100 x i32]]* %sz, i64 0, i64 %idxprom36
+  %39 = load i32, i32* %n, align 4, !tbaa !2
+  %sub38 = sub nsw i32 %39, 1
+  %idxprom39 = sext i32 %sub38 to i64
+  %arrayidx40 = getelementptr inbounds [100 x i32], [100 x i32]* %arrayidx37, i64 0, i64 %idxprom39
+  %40 = load i32, i32* %arrayidx40, align 4, !tbaa !2
+  %add41 = add nsw i32 %37, %40
+  store i32 %add41, i32* %e, align 4, !tbaa !2
+  br label %for.inc42
+
+for.inc42:                                        ; preds = %for.body31
+  %41 = load i32, i32* %i, align 4, !tbaa !2
+  %inc43 = add nsw i32 %41, 1
+  store i32 %inc43, i32* %i, align 4, !tbaa !2
+  br label %for.cond28
+
+for.end44:                                        ; preds = %for.cond28
+  %42 = load i32, i32* %b, align 4, !tbaa !2
+  %43 = load i32, i32* %c, align 4, !tbaa !2
+  %add45 = add nsw i32 %42, %43
+  %44 = load i32, i32* %d, align 4, !tbaa !2
+  %add46 = add nsw i32 %add45, %44
+  %45 = load i32, i32* %e, align 4, !tbaa !2
+  %add47 = add nsw i32 %add46, %45
+  %46 = load i32, i32* %a, align 4, !tbaa !2
+  %idxprom48 = sext i32 %46 to i64
+  %arrayidx49 = getelementptr inbounds [100 x i32], [100 x i32]* %sum, i64 0, i64 %idxprom48
+  store i32 %add47, i32* %arrayidx49, align 4, !tbaa !2
+  store i32 0, i32* %b, align 4, !tbaa !2
+  store i32 0, i32* %c, align 4, !tbaa !2
+  store i32 0, i32* %d, align 4, !tbaa !2
+  store i32 0, i32* %e, align 4, !tbaa !2
+  br label %for.inc50
+
+for.inc50:                                        ; preds = %for.end44
+  %47 = load i32, i32* %a, align 4, !tbaa !2
+  %inc51 = add nsw i32 %47, 1
+  store i32 %inc51, i32* %a, align 4, !tbaa !2
+  br label %for.cond
+
+for.end52:                                        ; preds = %for.cond
+  store i32 0, i32* %a, align 4, !tbaa !2
+  br label %for.cond53
+
+for.cond53:                                       ; preds = %for.inc59, %for.end52
+  %48 = load i32, i32* %a, align 4, !tbaa !2
+  %49 = load i32, i32* %k, align 4, !tbaa !2
+  %cmp54 = icmp slt i32 %48, %49
+  br i1 %cmp54, label %for.body55, label %for.end61
+
+for.body55:                                       ; preds = %for.cond53
+  %50 = load i32, i32* %a, align 4, !tbaa !2
+  %idxprom56 = sext i32 %50 to i64
+  %arrayidx57 = getelementptr inbounds [100 x i32], [100 x i32]* %sum, i64 0, i64 %idxprom56
+  %51 = load i32, i32* %arrayidx57, align 4, !tbaa !2
+  %call58 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([4 x i8], [4 x i8]* @.str.2, i64 0, i64 0), i32 %51)
+  br label %for.inc59
+
+for.inc59:                                        ; preds = %for.body55
+  %52 = load i32, i32* %a, align 4, !tbaa !2
+  %inc60 = add nsw i32 %52, 1
+  store i32 %inc60, i32* %a, align 4, !tbaa !2
+  br label %for.cond53
+
+for.end61:                                        ; preds = %for.cond53
+  %53 = bitcast i32* %e to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %53) #3
+  %54 = bitcast i32* %d to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %54) #3
+  %55 = bitcast i32* %c to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %55) #3
+  %56 = bitcast i32* %b to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %56) #3
+  %57 = bitcast i32* %a to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %57) #3
+  %58 = bitcast i32* %j to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %58) #3
+  %59 = bitcast i32* %i to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %59) #3
+  %60 = bitcast [100 x i32]* %sum to i8*
+  call void @llvm.lifetime.end.p0i8(i64 400, i8* %60) #3
+  %61 = bitcast [100 x [100 x i32]]* %sz to i8*
+  call void @llvm.lifetime.end.p0i8(i64 40000, i8* %61) #3
+  %62 = bitcast i32* %n to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %62) #3
+  %63 = bitcast i32* %m to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %63) #3
+  %64 = bitcast i32* %k to i8*
+  call void @llvm.lifetime.end.p0i8(i64 4, i8* %64) #3
+  ret i32 0
+}
+
+; Function Attrs: argmemonly nounwind willreturn
+declare void @llvm.lifetime.start.p0i8(i64 immarg, i8* nocapture) #5
+
+declare dso_local i32 @__isoc99_scanf(i8*, ...) #1
+
+declare dso_local i32 @printf(i8*, ...) #1
+
+; Function Attrs: argmemonly nounwind willreturn
+declare void @llvm.lifetime.end.p0i8(i64 immarg, i8* nocapture) #5
+
+; Function Attrs: uwtable
+define internal void @_GLOBAL__sub_I__() #0 section ".text.startup" {
+entry:
+  call void @__cxx_global_var_init()
+  ret void
+}
+
+attributes #0 = { uwtable "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="none" "less-precise-fpmad"="false" "min-legal-vector-width"="0" "no-infs-fp-math"="false" "no-jump-tables"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #1 = { "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="none" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #2 = { nounwind "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="none" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #3 = { nounwind }
+attributes #4 = { norecurse uwtable "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="none" "less-precise-fpmad"="false" "min-legal-vector-width"="0" "no-infs-fp-math"="false" "no-jump-tables"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #5 = { argmemonly nounwind willreturn }
+
+!llvm.module.flags = !{!0}
+!llvm.ident = !{!1}
+
+!0 = !{i32 1, !"wchar_size", i32 4}
+!1 = !{!"clang version 10.0.0 (https://github.com/llvm/llvm-project.git d32170dbd5b0d54436537b6b75beaf44324e0c28)"}
+!2 = !{!3, !3, i64 0}
+!3 = !{!"int", !4, i64 0}
+!4 = !{!"omnipotent char", !5, i64 0}
+!5 = !{!"Simple C++ TBAA"}

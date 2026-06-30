@@ -1,0 +1,371 @@
+; ModuleID = '/xxx/compiler_gym/llvm-v0/benchmark/tensorflow-v0/contents/tensorflow-v0/661.bc'
+source_filename = "tensorflow/contrib/nearest_neighbor/ops/nearest_neighbor_ops.cc"
+target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-apple-ios11.2.0"
+
+%"struct.tensorflow::register_op::OpDefBuilderReceiver" = type { i8 }
+%"class.tensorflow::register_op::OpDefBuilderWrapper" = type { %"class.tensorflow::OpDefBuilder" }
+%"class.tensorflow::OpDefBuilder" = type { %"struct.tensorflow::OpRegistrationData", %"class.std::__1::vector", %"class.std::__1::vector", %"class.std::__1::vector", %"class.std::__1::basic_string", %"class.std::__1::vector", [8 x i8] }
+%"struct.tensorflow::OpRegistrationData" = type <{ %"class.tensorflow::OpDef", %"class.std::__1::function", i8, [15 x i8] }>
+%"class.tensorflow::OpDef" = type { %"class.google::protobuf::Message", %"class.google::protobuf::internal::InternalMetadataWithArena", %"class.google::protobuf::RepeatedPtrField", %"class.google::protobuf::RepeatedPtrField", %"class.google::protobuf::RepeatedPtrField.0", %"struct.google::protobuf::internal::ArenaStringPtr", %"struct.google::protobuf::internal::ArenaStringPtr", %"struct.google::protobuf::internal::ArenaStringPtr", %"class.tensorflow::OpDeprecation"*, i8, i8, i8, i8, i32 }
+%"class.google::protobuf::Message" = type { %"class.google::protobuf::MessageLite" }
+%"class.google::protobuf::MessageLite" = type { i32 (...)** }
+%"class.google::protobuf::internal::InternalMetadataWithArena" = type { %"class.google::protobuf::internal::InternalMetadataWithArenaBase" }
+%"class.google::protobuf::internal::InternalMetadataWithArenaBase" = type { i8* }
+%"class.google::protobuf::RepeatedPtrField" = type { %"class.google::protobuf::internal::RepeatedPtrFieldBase" }
+%"class.google::protobuf::internal::RepeatedPtrFieldBase" = type { %"class.google::protobuf::Arena"*, i32, i32, %"struct.google::protobuf::internal::RepeatedPtrFieldBase::Rep"* }
+%"class.google::protobuf::Arena" = type { %"class.google::protobuf::internal::ArenaImpl", void (%"class.std::type_info"*, i64, i8*)*, void (%"class.google::protobuf::Arena"*, i8*, i64)*, void (%"class.google::protobuf::Arena"*, i8*, i64)*, i8* }
+%"class.google::protobuf::internal::ArenaImpl" = type { i64, i64, i64, %"class.google::protobuf::internal::ArenaImpl::Block"*, i64, %"struct.google::protobuf::internal::ArenaImpl::Options" }
+%"class.google::protobuf::internal::ArenaImpl::Block" = type { %"class.google::protobuf::internal::ArenaImpl::Block"*, i64, i64 }
+%"struct.google::protobuf::internal::ArenaImpl::Options" = type { i64, i64, i8*, i64, i8* (i64)*, void (i8*, i64)* }
+%"class.std::type_info" = type { i32 (...)**, i8* }
+%"struct.google::protobuf::internal::RepeatedPtrFieldBase::Rep" = type { i32, [1 x i8*] }
+%"class.google::protobuf::RepeatedPtrField.0" = type { %"class.google::protobuf::internal::RepeatedPtrFieldBase" }
+%"struct.google::protobuf::internal::ArenaStringPtr" = type { %"class.std::__1::basic_string"* }
+%"class.tensorflow::OpDeprecation" = type { %"class.google::protobuf::Message", %"class.google::protobuf::internal::InternalMetadataWithArena", %"struct.google::protobuf::internal::ArenaStringPtr", i32, i32 }
+%"class.std::__1::function" = type { %"struct.std::__1::aligned_storage<24, 16>::type", %"class.std::__1::__function::__base"*, [8 x i8] }
+%"struct.std::__1::aligned_storage<24, 16>::type" = type { [32 x i8] }
+%"class.std::__1::__function::__base" = type { i32 (...)** }
+%"class.std::__1::basic_string" = type { %"class.std::__1::__compressed_pair" }
+%"class.std::__1::__compressed_pair" = type { %"class.std::__1::__libcpp_compressed_pair_imp" }
+%"class.std::__1::__libcpp_compressed_pair_imp" = type { %"struct.std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >::__rep" }
+%"struct.std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >::__rep" = type { %union.anon }
+%union.anon = type { %"struct.std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >::__long" }
+%"struct.std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >::__long" = type { i64, i64, i8* }
+%"class.std::__1::vector" = type { %"class.std::__1::__vector_base" }
+%"class.std::__1::__vector_base" = type { %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"*, %"class.std::__1::__compressed_pair.2" }
+%"class.std::__1::__compressed_pair.2" = type { %"class.std::__1::__libcpp_compressed_pair_imp.3" }
+%"class.std::__1::__libcpp_compressed_pair_imp.3" = type { %"class.std::__1::basic_string"* }
+
+@_ZN10tensorflowL12register_op0E = internal global %"struct.tensorflow::register_op::OpDefBuilderReceiver" zeroinitializer, align 1
+@.str = private unnamed_addr constant [20 x i8] c"HyperplaneLSHProbes\00", align 1
+@.str.1 = private unnamed_addr constant [32 x i8] c"CoordinateType: {float, double}\00", align 1
+@.str.2 = private unnamed_addr constant [41 x i8] c"point_hyperplane_product: CoordinateType\00", align 1
+@.str.3 = private unnamed_addr constant [18 x i8] c"num_tables: int32\00", align 1
+@.str.4 = private unnamed_addr constant [33 x i8] c"num_hyperplanes_per_table: int32\00", align 1
+@.str.5 = private unnamed_addr constant [18 x i8] c"num_probes: int32\00", align 1
+@.str.6 = private unnamed_addr constant [14 x i8] c"probes: int32\00", align 1
+@.str.7 = private unnamed_addr constant [17 x i8] c"table_ids: int32\00", align 1
+@.str.8 = private unnamed_addr constant [979 x i8] c"\0AComputes probes for the hyperplane hash.\0A\0AThe op supports multiprobing, i.e., the number of requested probes can be\0Alarger than the number of tables. In that case, the same table can be probed\0Amultiple times.\0A\0AThe first `num_tables` probes are always the primary hashes for each table.\0A\0Apoint_hyperplane_product: a matrix of inner products between the hyperplanes\0A  and the points to be hashed. These values should not be quantized so that we\0A  can correctly compute the probing sequence. The expected shape is\0A  `batch_size` times `num_tables * num_hyperplanes_per_table`, i.e., each\0A  element of the batch corresponds to one row of the matrix.\0Anum_tables: the number of tables to compute probes for.\0Anum_hyperplanes_per_table: the number of hyperplanes per table.\0Anum_probes: the requested number of probes per table.\0Aprobes: the output matrix of probes. Size `batch_size` times `num_probes`.\0Atable_ids: the output matrix of tables ids. Size `batch_size` times `num_probes`.\0A\00", align 1
+@llvm.global_ctors = appending global [1 x { i32, void ()*, i8* }] [{ i32, void ()*, i8* } { i32 65535, void ()* @_GLOBAL__sub_I_nearest_neighbor_ops.cc, i8* null }]
+
+declare void @_ZN10tensorflow11register_op20OpDefBuilderReceiverC1ERKNS0_19OpDefBuilderWrapperILb1EEE(%"struct.tensorflow::register_op::OpDefBuilderReceiver"*, %"class.tensorflow::register_op::OpDefBuilderWrapper"* dereferenceable(320)) unnamed_addr #0
+
+declare void @_ZN10tensorflow12OpDefBuilderC1ENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"*, i8*, i64) unnamed_addr #0
+
+declare dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder4AttrENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"*, i8*, i64) local_unnamed_addr #0
+
+declare dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder5InputENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"*, i8*, i64) local_unnamed_addr #0
+
+declare dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder6OutputENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"*, i8*, i64) local_unnamed_addr #0
+
+declare dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder3DocENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"*, i8*, i64) local_unnamed_addr #0
+
+; Function Attrs: inlinehint nounwind ssp uwtable
+define linkonce_odr void @_ZN10tensorflow12OpDefBuilderD2Ev(%"class.tensorflow::OpDefBuilder"* %0) unnamed_addr #1 align 2 {
+  %2 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 5
+  %3 = getelementptr inbounds %"class.std::__1::vector", %"class.std::__1::vector"* %2, i64 0, i32 0, i32 0
+  %4 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %3, align 8, !tbaa !2
+  %5 = icmp eq %"class.std::__1::basic_string"* %4, null
+  br i1 %5, label %31, label %6
+
+6:                                                ; preds = %1
+  %7 = bitcast %"class.std::__1::basic_string"* %4 to i8*
+  %8 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 5, i32 0, i32 1
+  %9 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %8, align 8, !tbaa !8
+  %10 = icmp eq %"class.std::__1::basic_string"* %9, %4
+  br i1 %10, label %29, label %11
+
+11:                                               ; preds = %6
+  br label %12
+
+12:                                               ; preds = %19, %11
+  %13 = phi %"class.std::__1::basic_string"* [ %20, %19 ], [ %9, %11 ]
+  %14 = getelementptr inbounds %"class.std::__1::basic_string", %"class.std::__1::basic_string"* %13, i64 -1
+  store %"class.std::__1::basic_string"* %14, %"class.std::__1::basic_string"** %8, align 8, !tbaa !8
+  %15 = bitcast %"class.std::__1::basic_string"* %14 to i8*
+  %16 = load i8, i8* %15, align 8, !tbaa !9
+  %17 = and i8 %16, 1
+  %18 = icmp eq i8 %17, 0
+  br i1 %18, label %19, label %22
+
+19:                                               ; preds = %22, %12
+  %20 = phi %"class.std::__1::basic_string"* [ %14, %12 ], [ %25, %22 ]
+  %21 = icmp eq %"class.std::__1::basic_string"* %20, %4
+  br i1 %21, label %26, label %12
+
+22:                                               ; preds = %12
+  %23 = getelementptr inbounds %"class.std::__1::basic_string", %"class.std::__1::basic_string"* %13, i64 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 2
+  %24 = load i8*, i8** %23, align 8, !tbaa !10
+  tail call void @_ZdlPv(i8* %24) #6
+  %25 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %8, align 8, !tbaa !8
+  br label %19
+
+26:                                               ; preds = %19
+  %27 = bitcast %"class.std::__1::vector"* %2 to i8**
+  %28 = load i8*, i8** %27, align 8, !tbaa !2
+  br label %29
+
+29:                                               ; preds = %26, %6
+  %30 = phi i8* [ %28, %26 ], [ %7, %6 ]
+  tail call void @_ZdlPv(i8* %30) #6
+  br label %31
+
+31:                                               ; preds = %29, %1
+  %32 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 4
+  %33 = bitcast %"class.std::__1::basic_string"* %32 to i8*
+  %34 = load i8, i8* %33, align 8, !tbaa !9
+  %35 = and i8 %34, 1
+  %36 = icmp eq i8 %35, 0
+  br i1 %36, label %40, label %37
+
+37:                                               ; preds = %31
+  %38 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 4, i32 0, i32 0, i32 0, i32 0, i32 0, i32 2
+  %39 = load i8*, i8** %38, align 8, !tbaa !10
+  tail call void @_ZdlPv(i8* %39) #6
+  br label %40
+
+40:                                               ; preds = %37, %31
+  %41 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 3
+  %42 = getelementptr inbounds %"class.std::__1::vector", %"class.std::__1::vector"* %41, i64 0, i32 0, i32 0
+  %43 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %42, align 8, !tbaa !2
+  %44 = icmp eq %"class.std::__1::basic_string"* %43, null
+  br i1 %44, label %70, label %45
+
+45:                                               ; preds = %40
+  %46 = bitcast %"class.std::__1::basic_string"* %43 to i8*
+  %47 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 3, i32 0, i32 1
+  %48 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %47, align 8, !tbaa !8
+  %49 = icmp eq %"class.std::__1::basic_string"* %48, %43
+  br i1 %49, label %68, label %50
+
+50:                                               ; preds = %45
+  br label %51
+
+51:                                               ; preds = %58, %50
+  %52 = phi %"class.std::__1::basic_string"* [ %59, %58 ], [ %48, %50 ]
+  %53 = getelementptr inbounds %"class.std::__1::basic_string", %"class.std::__1::basic_string"* %52, i64 -1
+  store %"class.std::__1::basic_string"* %53, %"class.std::__1::basic_string"** %47, align 8, !tbaa !8
+  %54 = bitcast %"class.std::__1::basic_string"* %53 to i8*
+  %55 = load i8, i8* %54, align 8, !tbaa !9
+  %56 = and i8 %55, 1
+  %57 = icmp eq i8 %56, 0
+  br i1 %57, label %58, label %61
+
+58:                                               ; preds = %61, %51
+  %59 = phi %"class.std::__1::basic_string"* [ %53, %51 ], [ %64, %61 ]
+  %60 = icmp eq %"class.std::__1::basic_string"* %59, %43
+  br i1 %60, label %65, label %51
+
+61:                                               ; preds = %51
+  %62 = getelementptr inbounds %"class.std::__1::basic_string", %"class.std::__1::basic_string"* %52, i64 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 2
+  %63 = load i8*, i8** %62, align 8, !tbaa !10
+  tail call void @_ZdlPv(i8* %63) #6
+  %64 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %47, align 8, !tbaa !8
+  br label %58
+
+65:                                               ; preds = %58
+  %66 = bitcast %"class.std::__1::vector"* %41 to i8**
+  %67 = load i8*, i8** %66, align 8, !tbaa !2
+  br label %68
+
+68:                                               ; preds = %65, %45
+  %69 = phi i8* [ %67, %65 ], [ %46, %45 ]
+  tail call void @_ZdlPv(i8* %69) #6
+  br label %70
+
+70:                                               ; preds = %68, %40
+  %71 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 2
+  %72 = getelementptr inbounds %"class.std::__1::vector", %"class.std::__1::vector"* %71, i64 0, i32 0, i32 0
+  %73 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %72, align 8, !tbaa !2
+  %74 = icmp eq %"class.std::__1::basic_string"* %73, null
+  br i1 %74, label %100, label %75
+
+75:                                               ; preds = %70
+  %76 = bitcast %"class.std::__1::basic_string"* %73 to i8*
+  %77 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 2, i32 0, i32 1
+  %78 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %77, align 8, !tbaa !8
+  %79 = icmp eq %"class.std::__1::basic_string"* %78, %73
+  br i1 %79, label %98, label %80
+
+80:                                               ; preds = %75
+  br label %81
+
+81:                                               ; preds = %88, %80
+  %82 = phi %"class.std::__1::basic_string"* [ %89, %88 ], [ %78, %80 ]
+  %83 = getelementptr inbounds %"class.std::__1::basic_string", %"class.std::__1::basic_string"* %82, i64 -1
+  store %"class.std::__1::basic_string"* %83, %"class.std::__1::basic_string"** %77, align 8, !tbaa !8
+  %84 = bitcast %"class.std::__1::basic_string"* %83 to i8*
+  %85 = load i8, i8* %84, align 8, !tbaa !9
+  %86 = and i8 %85, 1
+  %87 = icmp eq i8 %86, 0
+  br i1 %87, label %88, label %91
+
+88:                                               ; preds = %91, %81
+  %89 = phi %"class.std::__1::basic_string"* [ %83, %81 ], [ %94, %91 ]
+  %90 = icmp eq %"class.std::__1::basic_string"* %89, %73
+  br i1 %90, label %95, label %81
+
+91:                                               ; preds = %81
+  %92 = getelementptr inbounds %"class.std::__1::basic_string", %"class.std::__1::basic_string"* %82, i64 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 2
+  %93 = load i8*, i8** %92, align 8, !tbaa !10
+  tail call void @_ZdlPv(i8* %93) #6
+  %94 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %77, align 8, !tbaa !8
+  br label %88
+
+95:                                               ; preds = %88
+  %96 = bitcast %"class.std::__1::vector"* %71 to i8**
+  %97 = load i8*, i8** %96, align 8, !tbaa !2
+  br label %98
+
+98:                                               ; preds = %95, %75
+  %99 = phi i8* [ %97, %95 ], [ %76, %75 ]
+  tail call void @_ZdlPv(i8* %99) #6
+  br label %100
+
+100:                                              ; preds = %98, %70
+  %101 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 1
+  %102 = getelementptr inbounds %"class.std::__1::vector", %"class.std::__1::vector"* %101, i64 0, i32 0, i32 0
+  %103 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %102, align 8, !tbaa !2
+  %104 = icmp eq %"class.std::__1::basic_string"* %103, null
+  br i1 %104, label %130, label %105
+
+105:                                              ; preds = %100
+  %106 = bitcast %"class.std::__1::basic_string"* %103 to i8*
+  %107 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 1, i32 0, i32 1
+  %108 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %107, align 8, !tbaa !8
+  %109 = icmp eq %"class.std::__1::basic_string"* %108, %103
+  br i1 %109, label %128, label %110
+
+110:                                              ; preds = %105
+  br label %111
+
+111:                                              ; preds = %118, %110
+  %112 = phi %"class.std::__1::basic_string"* [ %119, %118 ], [ %108, %110 ]
+  %113 = getelementptr inbounds %"class.std::__1::basic_string", %"class.std::__1::basic_string"* %112, i64 -1
+  store %"class.std::__1::basic_string"* %113, %"class.std::__1::basic_string"** %107, align 8, !tbaa !8
+  %114 = bitcast %"class.std::__1::basic_string"* %113 to i8*
+  %115 = load i8, i8* %114, align 8, !tbaa !9
+  %116 = and i8 %115, 1
+  %117 = icmp eq i8 %116, 0
+  br i1 %117, label %118, label %121
+
+118:                                              ; preds = %121, %111
+  %119 = phi %"class.std::__1::basic_string"* [ %113, %111 ], [ %124, %121 ]
+  %120 = icmp eq %"class.std::__1::basic_string"* %119, %103
+  br i1 %120, label %125, label %111
+
+121:                                              ; preds = %111
+  %122 = getelementptr inbounds %"class.std::__1::basic_string", %"class.std::__1::basic_string"* %112, i64 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 2
+  %123 = load i8*, i8** %122, align 8, !tbaa !10
+  tail call void @_ZdlPv(i8* %123) #6
+  %124 = load %"class.std::__1::basic_string"*, %"class.std::__1::basic_string"** %107, align 8, !tbaa !8
+  br label %118
+
+125:                                              ; preds = %118
+  %126 = bitcast %"class.std::__1::vector"* %101 to i8**
+  %127 = load i8*, i8** %126, align 8, !tbaa !2
+  br label %128
+
+128:                                              ; preds = %125, %105
+  %129 = phi i8* [ %127, %125 ], [ %106, %105 ]
+  tail call void @_ZdlPv(i8* %129) #6
+  br label %130
+
+130:                                              ; preds = %128, %100
+  %131 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 0, i32 1, i32 1
+  %132 = load %"class.std::__1::__function::__base"*, %"class.std::__1::__function::__base"** %131, align 16, !tbaa !13
+  %133 = bitcast %"class.std::__1::__function::__base"* %132 to i8*
+  %134 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 0, i32 1, i32 0, i32 0, i64 0
+  %135 = icmp eq i8* %133, %134
+  br i1 %135, label %136, label %141
+
+136:                                              ; preds = %130
+  %137 = bitcast %"class.std::__1::__function::__base"* %132 to void (%"class.std::__1::__function::__base"*)***
+  %138 = load void (%"class.std::__1::__function::__base"*)**, void (%"class.std::__1::__function::__base"*)*** %137, align 8, !tbaa !16
+  %139 = getelementptr inbounds void (%"class.std::__1::__function::__base"*)*, void (%"class.std::__1::__function::__base"*)** %138, i64 4
+  %140 = load void (%"class.std::__1::__function::__base"*)*, void (%"class.std::__1::__function::__base"*)** %139, align 8
+  tail call void %140(%"class.std::__1::__function::__base"* %132) #7
+  br label %148
+
+141:                                              ; preds = %130
+  %142 = icmp eq %"class.std::__1::__function::__base"* %132, null
+  br i1 %142, label %148, label %143
+
+143:                                              ; preds = %141
+  %144 = bitcast %"class.std::__1::__function::__base"* %132 to void (%"class.std::__1::__function::__base"*)***
+  %145 = load void (%"class.std::__1::__function::__base"*)**, void (%"class.std::__1::__function::__base"*)*** %144, align 8, !tbaa !16
+  %146 = getelementptr inbounds void (%"class.std::__1::__function::__base"*)*, void (%"class.std::__1::__function::__base"*)** %145, i64 5
+  %147 = load void (%"class.std::__1::__function::__base"*)*, void (%"class.std::__1::__function::__base"*)** %146, align 8
+  tail call void %147(%"class.std::__1::__function::__base"* nonnull %132) #7
+  br label %148
+
+148:                                              ; preds = %143, %141, %136
+  %149 = getelementptr inbounds %"class.tensorflow::OpDefBuilder", %"class.tensorflow::OpDefBuilder"* %0, i64 0, i32 0, i32 0
+  tail call void @_ZN10tensorflow5OpDefD1Ev(%"class.tensorflow::OpDef"* %149) #7
+  ret void
+}
+
+; Function Attrs: nobuiltin nounwind
+declare void @_ZdlPv(i8*) local_unnamed_addr #2
+
+; Function Attrs: nounwind
+declare void @_ZN10tensorflow5OpDefD1Ev(%"class.tensorflow::OpDef"*) unnamed_addr #3
+
+; Function Attrs: nounwind ssp uwtable
+define internal void @_GLOBAL__sub_I_nearest_neighbor_ops.cc() #4 section "__TEXT,__StaticInit,regular,pure_instructions" {
+  %1 = alloca %"class.tensorflow::register_op::OpDefBuilderWrapper", align 16
+  %2 = bitcast %"class.tensorflow::register_op::OpDefBuilderWrapper"* %1 to i8*
+  call void @llvm.lifetime.start.p0i8(i64 320, i8* nonnull %2) #7
+  %3 = getelementptr inbounds %"class.tensorflow::register_op::OpDefBuilderWrapper", %"class.tensorflow::register_op::OpDefBuilderWrapper"* %1, i64 0, i32 0
+  call void @_ZN10tensorflow12OpDefBuilderC1ENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str, i64 0, i64 0), i64 19) #7
+  %4 = call dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder4AttrENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([32 x i8], [32 x i8]* @.str.1, i64 0, i64 0), i64 31) #7
+  %5 = call dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder5InputENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([41 x i8], [41 x i8]* @.str.2, i64 0, i64 0), i64 40) #7
+  %6 = call dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder5InputENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([18 x i8], [18 x i8]* @.str.3, i64 0, i64 0), i64 17) #7
+  %7 = call dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder5InputENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([33 x i8], [33 x i8]* @.str.4, i64 0, i64 0), i64 32) #7
+  %8 = call dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder5InputENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([18 x i8], [18 x i8]* @.str.5, i64 0, i64 0), i64 17) #7
+  %9 = call dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder6OutputENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.6, i64 0, i64 0), i64 13) #7
+  %10 = call dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder6OutputENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.7, i64 0, i64 0), i64 16) #7
+  %11 = call dereferenceable(320) %"class.tensorflow::OpDefBuilder"* @_ZN10tensorflow12OpDefBuilder3DocENS_11StringPieceE(%"class.tensorflow::OpDefBuilder"* nonnull %3, i8* getelementptr inbounds ([979 x i8], [979 x i8]* @.str.8, i64 0, i64 0), i64 978) #7
+  call void @_ZN10tensorflow11register_op20OpDefBuilderReceiverC1ERKNS0_19OpDefBuilderWrapperILb1EEE(%"struct.tensorflow::register_op::OpDefBuilderReceiver"* nonnull @_ZN10tensorflowL12register_op0E, %"class.tensorflow::register_op::OpDefBuilderWrapper"* nonnull dereferenceable(320) %1) #7
+  call void @_ZN10tensorflow12OpDefBuilderD2Ev(%"class.tensorflow::OpDefBuilder"* nonnull %3) #7
+  call void @llvm.lifetime.end.p0i8(i64 320, i8* nonnull %2) #7
+  ret void
+}
+
+; Function Attrs: argmemonly nounwind willreturn
+declare void @llvm.lifetime.start.p0i8(i64 immarg, i8* nocapture) #5
+
+; Function Attrs: argmemonly nounwind willreturn
+declare void @llvm.lifetime.end.p0i8(i64 immarg, i8* nocapture) #5
+
+attributes #0 = { "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="skylake" "target-features"="+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+cmov,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+hle,+invpcid,+lzcnt,+mmx,+movbe,+mpx,+pclmul,+popcnt,+prfchw,+rdrnd,+rdseed,+rtm,+sgx,+smap,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-avx512bw,-avx512cd,-avx512dq,-avx512er,-avx512f,-avx512ifma,-avx512pf,-avx512vbmi,-avx512vl,-clwb,-fma4,-mwaitx,-pcommit,-pku,-prefetchwt1,-sha,-sse4a,-tbm,-xop" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #1 = { inlinehint nounwind ssp uwtable "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-jump-tables"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="skylake" "target-features"="+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+cmov,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+hle,+invpcid,+lzcnt,+mmx,+movbe,+mpx,+pclmul,+popcnt,+prfchw,+rdrnd,+rdseed,+rtm,+sgx,+smap,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-avx512bw,-avx512cd,-avx512dq,-avx512er,-avx512f,-avx512ifma,-avx512pf,-avx512vbmi,-avx512vl,-clwb,-fma4,-mwaitx,-pcommit,-pku,-prefetchwt1,-sha,-sse4a,-tbm,-xop" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #2 = { nobuiltin nounwind "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="skylake" "target-features"="+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+cmov,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+hle,+invpcid,+lzcnt,+mmx,+movbe,+mpx,+pclmul,+popcnt,+prfchw,+rdrnd,+rdseed,+rtm,+sgx,+smap,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-avx512bw,-avx512cd,-avx512dq,-avx512er,-avx512f,-avx512ifma,-avx512pf,-avx512vbmi,-avx512vl,-clwb,-fma4,-mwaitx,-pcommit,-pku,-prefetchwt1,-sha,-sse4a,-tbm,-xop" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #3 = { nounwind "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="skylake" "target-features"="+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+cmov,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+hle,+invpcid,+lzcnt,+mmx,+movbe,+mpx,+pclmul,+popcnt,+prfchw,+rdrnd,+rdseed,+rtm,+sgx,+smap,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-avx512bw,-avx512cd,-avx512dq,-avx512er,-avx512f,-avx512ifma,-avx512pf,-avx512vbmi,-avx512vl,-clwb,-fma4,-mwaitx,-pcommit,-pku,-prefetchwt1,-sha,-sse4a,-tbm,-xop" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #4 = { nounwind ssp uwtable "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-jump-tables"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="skylake" "target-features"="+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+cmov,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+hle,+invpcid,+lzcnt,+mmx,+movbe,+mpx,+pclmul,+popcnt,+prfchw,+rdrnd,+rdseed,+rtm,+sgx,+smap,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-avx512bw,-avx512cd,-avx512dq,-avx512er,-avx512f,-avx512ifma,-avx512pf,-avx512vbmi,-avx512vl,-clwb,-fma4,-mwaitx,-pcommit,-pku,-prefetchwt1,-sha,-sse4a,-tbm,-xop" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #5 = { argmemonly nounwind willreturn }
+attributes #6 = { builtin nounwind }
+attributes #7 = { nounwind }
+
+!llvm.module.flags = !{!0}
+!llvm.ident = !{!1}
+
+!0 = !{i32 7, !"PIC Level", i32 2}
+!1 = !{!"Apple LLVM version 9.0.0 (clang-900.0.39.2)"}
+!2 = !{!3, !4, i64 0}
+!3 = !{!"_ZTSNSt3__113__vector_baseINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE", !4, i64 0, !4, i64 8, !7, i64 16}
+!4 = !{!"any pointer", !5, i64 0}
+!5 = !{!"omnipotent char", !6, i64 0}
+!6 = !{!"Simple C++ TBAA"}
+!7 = !{!"_ZTSNSt3__117__compressed_pairIPNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE"}
+!8 = !{!3, !4, i64 8}
+!9 = !{!5, !5, i64 0}
+!10 = !{!11, !4, i64 16}
+!11 = !{!"_ZTSNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__longE", !12, i64 0, !12, i64 8, !4, i64 16}
+!12 = !{!"long", !5, i64 0}
+!13 = !{!14, !4, i64 32}
+!14 = !{!"_ZTSNSt3__18functionIFN10tensorflow6StatusEPNS1_15shape_inference16InferenceContextEEEE", !15, i64 0, !4, i64 32}
+!15 = !{!"_ZTSNSt3__115aligned_storageILm24ELm16EE4typeE", !5, i64 0}
+!16 = !{!17, !17, i64 0}
+!17 = !{!"vtable pointer", !6, i64 0}

@@ -1,0 +1,653 @@
+; ModuleID = '/xxx/compiler_gym/llvm-v0/benchmark/linux-v0/contents/linux-v0/4469.bc'
+source_filename = "/home/cec/.cache/bazel/_bazel_cec/d1665aef25bbeeb91c01df7ddc90dba7/execroot/phd/bazel-out/k8-opt/bin/experimental/compilers/reachability/cfg_datasets.runfiles/linux_srcs/drivers/media/platform/sti/c8sectpfe/c8sectpfe-debugfs.c"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+%struct.debugfs_reg32 = type { i8*, i64 }
+%struct.c8sectpfei = type { %struct.device*, %struct.pinctrl*, %struct.dentry*, %struct.debugfs_regset32*, %struct.completion, %struct.atomic_t, i32, %struct.c8sectpfe_hw, [3 x %struct.c8sectpfe*], [16 x i32], %struct.mutex, %struct.timer_list, i8*, i8*, i64, [8 x %struct.channel_info*], %struct.clk*, i32, i32, i32, i32, i32 }
+%struct.device = type { %struct.device*, %struct.device_private*, %struct.kobject, i8*, %struct.device_type*, %struct.mutex, %struct.bus_type*, %struct.device_driver*, i8*, i8*, %struct.dev_links_info, %struct.dev_pm_info, %struct.dev_pm_domain*, %struct.irq_domain*, %struct.dev_pin_info*, %struct.list_head, i32, %struct.dma_map_ops*, i64*, i64, i64, i64, %struct.device_dma_parameters*, %struct.list_head, %struct.dma_coherent_mem*, %struct.dev_archdata, %struct.device_node*, %struct.fwnode_handle*, i32, i32, %struct.spinlock, %struct.list_head, %struct.klist_node, %struct.class*, %struct.attribute_group**, void (%struct.device*)*, %struct.iommu_group*, %struct.iommu_fwspec*, i8 }
+%struct.device_private = type opaque
+%struct.kobject = type { i8*, %struct.list_head, %struct.kobject*, %struct.kset*, %struct.kobj_type*, %struct.kernfs_node*, %struct.kref, i8 }
+%struct.kset = type { %struct.list_head, %struct.spinlock, %struct.kobject, %struct.kset_uevent_ops* }
+%struct.kset_uevent_ops = type { i32 (%struct.kset*, %struct.kobject*)*, i8* (%struct.kset*, %struct.kobject*)*, i32 (%struct.kset*, %struct.kobject*, %struct.kobj_uevent_env*)* }
+%struct.kobj_uevent_env = type { [3 x i8*], [32 x i8*], i32, [2048 x i8], i32 }
+%struct.kobj_type = type { void (%struct.kobject*)*, %struct.sysfs_ops*, %struct.attribute**, %struct.kobj_ns_type_operations* (%struct.kobject*)*, i8* (%struct.kobject*)*, void (%struct.kobject*, %struct.kuid_t*, %struct.kgid_t*)* }
+%struct.sysfs_ops = type { i64 (%struct.kobject*, %struct.attribute*, i8*)*, i64 (%struct.kobject*, %struct.attribute*, i8*, i64)* }
+%struct.attribute = type { i8*, i16 }
+%struct.kobj_ns_type_operations = type { i32, i1 ()*, i8* ()*, i8* (%struct.sock*)*, i8* ()*, void (i8*)* }
+%struct.sock = type opaque
+%struct.kuid_t = type { i32 }
+%struct.kgid_t = type { i32 }
+%struct.kernfs_node = type { %struct.atomic_t, %struct.atomic_t, %struct.kernfs_node*, i8*, %struct.rb_node, i8*, i32, %union.anon, i8*, %union.kernfs_node_id, i16, i16, %struct.kernfs_iattrs* }
+%struct.rb_node = type { i64, %struct.rb_node*, %struct.rb_node* }
+%union.anon = type { %struct.kernfs_elem_attr }
+%struct.kernfs_elem_attr = type { %struct.kernfs_ops*, %struct.kernfs_open_node*, i64, %struct.kernfs_node* }
+%struct.kernfs_ops = type { i32 (%struct.kernfs_open_file*)*, void (%struct.kernfs_open_file*)*, i32 (%struct.seq_file*, i8*)*, i8* (%struct.seq_file*, i64*)*, i8* (%struct.seq_file*, i8*, i64*)*, void (%struct.seq_file*, i8*)*, i64 (%struct.kernfs_open_file*, i8*, i64, i64)*, i64, i8, i64 (%struct.kernfs_open_file*, i8*, i64, i64)*, i32 (%struct.kernfs_open_file*, %struct.vm_area_struct*)* }
+%struct.kernfs_open_file = type { %struct.kernfs_node*, %struct.file*, %struct.seq_file*, i8*, %struct.mutex, %struct.mutex, i32, %struct.list_head, i8*, i64, i8, %struct.vm_operations_struct* }
+%struct.file = type { %union.anon.4, %struct.path, %struct.inode*, %struct.file_operations*, %struct.spinlock, i32, %struct.atomic64_t, i32, i32, %struct.mutex, i64, %struct.fown_struct, %struct.cred*, %struct.file_ra_state, i64, i8*, i8*, %struct.list_head, %struct.list_head, %struct.address_space*, i32 }
+%union.anon.4 = type { %struct.callback_head }
+%struct.callback_head = type { %struct.callback_head*, void (%struct.callback_head*)* }
+%struct.path = type { %struct.vfsmount*, %struct.dentry* }
+%struct.vfsmount = type opaque
+%struct.inode = type { i16, i16, %struct.kuid_t, %struct.kgid_t, i32, %struct.posix_acl*, %struct.posix_acl*, %struct.inode_operations*, %struct.super_block*, %struct.address_space*, i8*, i64, %union.anon.48, i32, i64, %struct.timespec64, %struct.timespec64, %struct.timespec64, %struct.spinlock, i16, i8, i8, i64, i64, %struct.rw_semaphore, i64, i64, %struct.hlist_node, %struct.list_head, %struct.bdi_writeback*, i32, i16, i16, %struct.list_head, %struct.list_head, %struct.list_head, %union.anon.49, %struct.atomic64_t, %struct.atomic_t, %struct.atomic_t, %struct.atomic_t, %struct.atomic_t, %struct.file_operations*, %struct.file_lock_context*, %struct.address_space, %struct.list_head, %union.anon.54, i32, i32, %struct.fsnotify_mark_connector*, %struct.fscrypt_info*, i8* }
+%struct.posix_acl = type opaque
+%struct.inode_operations = type { %struct.dentry* (%struct.inode*, %struct.dentry*, i32)*, i8* (%struct.dentry*, %struct.inode*, %struct.delayed_call*)*, i32 (%struct.inode*, i32)*, %struct.posix_acl* (%struct.inode*, i32)*, i32 (%struct.dentry*, i8*, i32)*, i32 (%struct.inode*, %struct.dentry*, i16, i1)*, i32 (%struct.dentry*, %struct.inode*, %struct.dentry*)*, i32 (%struct.inode*, %struct.dentry*)*, i32 (%struct.inode*, %struct.dentry*, i8*)*, i32 (%struct.inode*, %struct.dentry*, i16)*, i32 (%struct.inode*, %struct.dentry*)*, i32 (%struct.inode*, %struct.dentry*, i16, i32)*, i32 (%struct.inode*, %struct.dentry*, %struct.inode*, %struct.dentry*, i32)*, i32 (%struct.dentry*, %struct.iattr*)*, i32 (%struct.path*, %struct.kstat*, i32, i32)*, i64 (%struct.dentry*, i8*, i64)*, i32 (%struct.inode*, %struct.fiemap_extent_info*, i64, i64)*, i32 (%struct.inode*, %struct.timespec64*, i32)*, i32 (%struct.inode*, %struct.dentry*, %struct.file*, i32, i16)*, i32 (%struct.inode*, %struct.dentry*, i16)*, i32 (%struct.inode*, %struct.posix_acl*, i32)*, [24 x i8] }
+%struct.delayed_call = type { void (i8*)*, i8* }
+%struct.iattr = type { i32, i16, %struct.kuid_t, %struct.kgid_t, i64, %struct.timespec64, %struct.timespec64, %struct.timespec64, %struct.file* }
+%struct.kstat = type { i32, i16, i32, i32, i64, i64, i64, i32, i32, %struct.kuid_t, %struct.kgid_t, i64, %struct.timespec64, %struct.timespec64, %struct.timespec64, %struct.timespec64, i64 }
+%struct.fiemap_extent_info = type { i32, i32, i32, %struct.fiemap_extent* }
+%struct.fiemap_extent = type { i64, i64, i64, [2 x i64], i32, [3 x i32] }
+%struct.super_block = type { %struct.list_head, i32, i8, i64, i64, %struct.file_system_type*, %struct.super_operations*, %struct.dquot_operations*, %struct.quotactl_ops*, %struct.export_operations*, i64, i64, i64, %struct.dentry*, %struct.rw_semaphore, i32, %struct.atomic_t, i8*, %struct.xattr_handler**, %struct.fscrypt_operations*, %struct.hlist_bl_head, %struct.list_head, %struct.block_device*, %struct.backing_dev_info*, %struct.mtd_info*, %struct.hlist_node, i32, %struct.quota_info, %struct.sb_writers, [32 x i8], %struct.uuid_t, i8*, i32, i32, i32, %struct.mutex, i8*, %struct.dentry_operations*, i32, %struct.shrinker, %struct.atomic64_t, i32, %struct.workqueue_struct*, %struct.hlist_head, %struct.user_namespace*, %struct.list_lru, [32 x i8], %struct.list_lru, %struct.callback_head, %struct.work_struct, %struct.mutex, i32, [12 x i8], %struct.spinlock, %struct.list_head, %struct.spinlock, %struct.list_head, [16 x i8] }
+%struct.file_system_type = type { i8*, i32, %struct.dentry* (%struct.file_system_type*, i32, i8*, i8*)*, void (%struct.super_block*)*, %struct.module*, %struct.file_system_type*, %struct.hlist_head, %struct.lock_class_key, %struct.lock_class_key, %struct.lock_class_key, [3 x %struct.lock_class_key], %struct.lock_class_key, %struct.lock_class_key, %struct.lock_class_key }
+%struct.module = type opaque
+%struct.lock_class_key = type {}
+%struct.super_operations = type { %struct.inode* (%struct.super_block*)*, void (%struct.inode*)*, void (%struct.inode*, i32)*, i32 (%struct.inode*, %struct.writeback_control*)*, i32 (%struct.inode*)*, void (%struct.inode*)*, void (%struct.super_block*)*, i32 (%struct.super_block*, i32)*, i32 (%struct.super_block*)*, i32 (%struct.super_block*)*, i32 (%struct.super_block*)*, i32 (%struct.super_block*)*, i32 (%struct.dentry*, %struct.kstatfs*)*, i32 (%struct.super_block*, i32*, i8*)*, void (%struct.super_block*)*, i32 (%struct.seq_file*, %struct.dentry*)*, i32 (%struct.seq_file*, %struct.dentry*)*, i32 (%struct.seq_file*, %struct.dentry*)*, i32 (%struct.seq_file*, %struct.dentry*)*, i64 (%struct.super_block*, i32, i8*, i64, i64)*, i64 (%struct.super_block*, i32, i8*, i64, i64)*, %struct.dquot** (%struct.inode*)*, i32 (%struct.super_block*, %struct.page*, i32)*, i64 (%struct.super_block*, %struct.shrink_control*)*, i64 (%struct.super_block*, %struct.shrink_control*)* }
+%struct.writeback_control = type opaque
+%struct.kstatfs = type opaque
+%struct.dquot = type { %struct.hlist_node, %struct.list_head, %struct.list_head, %struct.list_head, %struct.mutex, %struct.spinlock, %struct.atomic_t, %struct.super_block*, %struct.kqid, i64, i64, %struct.mem_dqblk }
+%struct.kqid = type { %union.anon.7, i32 }
+%union.anon.7 = type { %struct.kuid_t }
+%struct.mem_dqblk = type { i64, i64, i64, i64, i64, i64, i64, i64, i64 }
+%struct.page = type { i64, %union.anon.8, %union.anon.47, %struct.atomic_t, %struct.mem_cgroup* }
+%union.anon.8 = type { %struct.anon.9 }
+%struct.anon.9 = type { %struct.list_head, %struct.address_space*, i64, i64 }
+%union.anon.47 = type { %struct.atomic_t }
+%struct.mem_cgroup = type opaque
+%struct.shrink_control = type { i32, i32, i64, i64, %struct.mem_cgroup* }
+%struct.dquot_operations = type { i32 (%struct.dquot*)*, %struct.dquot* (%struct.super_block*, i32)*, void (%struct.dquot*)*, i32 (%struct.dquot*)*, i32 (%struct.dquot*)*, i32 (%struct.dquot*)*, i32 (%struct.super_block*, i32)*, i64* (%struct.inode*)*, i32 (%struct.inode*, %struct.kprojid_t*)*, i32 (%struct.inode*, i64*)*, i32 (%struct.super_block*, %struct.kqid*)* }
+%struct.kprojid_t = type { i32 }
+%struct.quotactl_ops = type { i32 (%struct.super_block*, i32, i32, %struct.path*)*, i32 (%struct.super_block*, i32)*, i32 (%struct.super_block*, i32)*, i32 (%struct.super_block*, i32)*, i32 (%struct.super_block*, i32)*, i32 (%struct.super_block*, i32, %struct.qc_info*)*, i32 (%struct.super_block*, i64, %struct.qc_dqblk*)*, i32 (%struct.super_block*, %struct.kqid*, %struct.qc_dqblk*)*, i32 (%struct.super_block*, i64, %struct.qc_dqblk*)*, i32 (%struct.super_block*, %struct.qc_state*)*, i32 (%struct.super_block*, i32)* }
+%struct.qc_info = type { i32, i32, i32, i32, i32, i32, i32, i32 }
+%struct.qc_dqblk = type { i32, i64, i64, i64, i64, i64, i64, i64, i64, i32, i32, i64, i64, i64, i64, i32 }
+%struct.qc_state = type { i32, [3 x %struct.qc_type_state] }
+%struct.qc_type_state = type { i32, i32, i32, i32, i32, i32, i32, i64, i64, i64 }
+%struct.export_operations = type opaque
+%struct.xattr_handler = type opaque
+%struct.fscrypt_operations = type opaque
+%struct.hlist_bl_head = type { %struct.hlist_bl_node* }
+%struct.hlist_bl_node = type { %struct.hlist_bl_node*, %struct.hlist_bl_node** }
+%struct.block_device = type { i32, i32, %struct.inode*, %struct.super_block*, %struct.mutex, i8*, i8*, i32, i8, %struct.list_head, %struct.block_device*, i32, i8, %struct.hd_struct*, i32, i32, %struct.gendisk*, %struct.request_queue*, %struct.backing_dev_info*, %struct.list_head, i64, i32, %struct.mutex }
+%struct.hd_struct = type opaque
+%struct.gendisk = type opaque
+%struct.request_queue = type opaque
+%struct.backing_dev_info = type opaque
+%struct.mtd_info = type opaque
+%struct.quota_info = type { i32, %struct.rw_semaphore, [3 x %struct.inode*], [3 x %struct.mem_dqinfo], [3 x %struct.quota_format_ops*] }
+%struct.mem_dqinfo = type { %struct.quota_format_type*, i32, %struct.list_head, i64, i32, i32, i64, i64, i8* }
+%struct.quota_format_type = type { i32, %struct.quota_format_ops*, %struct.module*, %struct.quota_format_type* }
+%struct.quota_format_ops = type { i32 (%struct.super_block*, i32)*, i32 (%struct.super_block*, i32)*, i32 (%struct.super_block*, i32)*, i32 (%struct.super_block*, i32)*, i32 (%struct.dquot*)*, i32 (%struct.dquot*)*, i32 (%struct.dquot*)*, i32 (%struct.super_block*, %struct.kqid*)* }
+%struct.sb_writers = type { i32, %struct.wait_queue_head, [3 x %struct.percpu_rw_semaphore] }
+%struct.wait_queue_head = type { %struct.spinlock, %struct.list_head }
+%struct.percpu_rw_semaphore = type { %struct.rcu_sync, i32*, %struct.rw_semaphore, %struct.rcuwait, i32 }
+%struct.rcu_sync = type { i32, i32, %struct.wait_queue_head, i32, %struct.callback_head, i32 }
+%struct.rcuwait = type { %struct.task_struct* }
+%struct.task_struct = type { %struct.thread_info, i64, i8*, %struct.atomic_t, i32, i32, %struct.llist_node, i32, i32, i32, i64, %struct.task_struct*, i32, i32, i32, i32, i32, i32, i32, %struct.sched_class*, %struct.sched_entity, %struct.sched_rt_entity, %struct.task_group*, %struct.sched_dl_entity, %struct.hlist_head, i32, i32, i32, %struct.cpumask, %struct.sched_info, %struct.list_head, %struct.plist_node, %struct.rb_node, %struct.mm_struct*, %struct.mm_struct*, %struct.vmacache, %struct.task_rss_stat, i32, i32, i32, i32, i64, i32, i8, [3 x i8], i8, i64, %struct.restart_block, i32, i32, i64, %struct.task_struct*, %struct.task_struct*, %struct.list_head, %struct.list_head, %struct.task_struct*, %struct.list_head, %struct.list_head, %struct.pid*, [4 x %struct.hlist_node], %struct.list_head, %struct.list_head, %struct.completion*, i32*, i32*, i64, i64, i64, %struct.prev_cputime, i64, i64, i64, i64, i64, i64, %struct.task_cputime, [3 x %struct.list_head], %struct.cred*, %struct.cred*, %struct.cred*, [16 x i8], %struct.nameidata*, %struct.sysv_sem, %struct.sysv_shm, i64, i64, %struct.fs_struct*, %struct.files_struct*, %struct.nsproxy*, %struct.signal_struct*, %struct.sighand_struct*, %struct.sigset_t, %struct.sigset_t, %struct.sigset_t, %struct.sigpending, i64, i64, i32, %struct.callback_head*, %struct.audit_context*, %struct.kuid_t, i32, %struct.seccomp, i32, i32, %struct.spinlock, %struct.raw_spinlock, %struct.wake_q_node, %struct.rb_root_cached, %struct.task_struct*, %struct.rt_mutex_waiter*, i8*, %struct.bio_list*, %struct.blk_plug*, %struct.reclaim_state*, %struct.backing_dev_info*, %struct.io_context*, i64, %struct.siginfo*, %struct.task_io_accounting, i64, i64, i64, %struct.nodemask_t, %struct.seqcount, i32, i32, %struct.css_set*, %struct.list_head, %struct.robust_list_head*, %struct.compat_robust_list_head*, %struct.list_head, %struct.futex_pi_state*, [2 x %struct.perf_event_context*], %struct.mutex, %struct.list_head, %struct.mempolicy*, i16, i16, i32, i32, i32, i32, i64, i64, i64, i64, %struct.callback_head, %struct.numa_group*, i64*, i64, [3 x i64], i64, %struct.rseq*, i32, i32, i64, %struct.tlbflush_unmap_batch, %struct.callback_head, %struct.pipe_inode_info*, %struct.page_frag, %struct.task_delay_info*, i32, i32, i64, i64, i64, i32, %struct.ftrace_ret_stack*, i64, %struct.atomic_t, %struct.atomic_t, i64, i64, %struct.mem_cgroup*, i32, i32, i32, %struct.mem_cgroup*, %struct.request_queue*, %struct.uprobe_task*, i32, i32, i32, %struct.task_struct*, %struct.vm_struct*, %struct.atomic_t, i32, i8*, [16 x i8], %struct.thread_struct }
+%struct.thread_info = type { i64, i32 }
+%struct.llist_node = type { %struct.llist_node* }
+%struct.sched_class = type opaque
+%struct.sched_entity = type { %struct.load_weight, i64, %struct.rb_node, %struct.list_head, i32, i64, i64, i64, i64, i64, %struct.sched_statistics, i32, %struct.sched_entity*, %struct.cfs_rq*, %struct.cfs_rq*, [24 x i8], %struct.sched_avg }
+%struct.load_weight = type { i64, i32 }
+%struct.sched_statistics = type { i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64 }
+%struct.cfs_rq = type opaque
+%struct.sched_avg = type { i64, i64, i64, i32, i32, i64, i64, i64, %struct.util_est }
+%struct.util_est = type { i32, i32 }
+%struct.sched_rt_entity = type { %struct.list_head, i64, i64, i32, i16, i16, %struct.sched_rt_entity* }
+%struct.task_group = type opaque
+%struct.sched_dl_entity = type { %struct.rb_node, i64, i64, i64, i64, i64, i64, i64, i32, i8, %struct.hrtimer, %struct.hrtimer }
+%struct.hrtimer = type { %struct.timerqueue_node, i64, i32 (%struct.hrtimer*)*, %struct.hrtimer_clock_base*, i8, i8, i8 }
+%struct.timerqueue_node = type { %struct.rb_node, i64 }
+%struct.hrtimer_clock_base = type { %struct.hrtimer_cpu_base*, i32, i32, %struct.seqcount, %struct.hrtimer*, %struct.timerqueue_head, i64 ()*, i64 }
+%struct.hrtimer_cpu_base = type { %struct.raw_spinlock, i32, i32, i32, i8, i32, i16, i16, i32, i64, %struct.hrtimer*, i64, %struct.hrtimer*, [8 x %struct.hrtimer_clock_base] }
+%struct.timerqueue_head = type { %struct.rb_root, %struct.timerqueue_node* }
+%struct.rb_root = type { %struct.rb_node* }
+%struct.cpumask = type { [8 x i64] }
+%struct.sched_info = type { i64, i64, i64, i64 }
+%struct.plist_node = type { i32, %struct.list_head, %struct.list_head }
+%struct.mm_struct = type { %struct.anon.66, [0 x i64] }
+%struct.anon.66 = type { %struct.vm_area_struct*, %struct.rb_root, i64, i64 (%struct.file*, i64, i64, i64, i64)*, i64, i64, i64, i64, i64, i64, %struct.pgd_t*, %struct.atomic_t, %struct.atomic_t, %struct.atomic64_t, i32, %struct.spinlock, %struct.rw_semaphore, %struct.list_head, i64, i64, i64, i64, i64, i64, i64, i64, i64, %struct.spinlock, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, [46 x i64], %struct.mm_rss_stat, %struct.linux_binfmt*, %struct.mm_context_t, i64, %struct.core_state*, %struct.atomic_t, %struct.spinlock, %struct.kioctx_table*, %struct.task_struct*, %struct.user_namespace*, %struct.file*, %struct.mmu_notifier_mm*, i64, i64, i32, %struct.atomic_t, i8, %struct.uprobes_state, %struct.atomic64_t, %struct.work_struct }
+%struct.vm_area_struct = type { i64, i64, %struct.vm_area_struct*, %struct.vm_area_struct*, %struct.rb_node, i64, %struct.mm_struct*, %struct.pgprot, i64, %struct.anon.10, %struct.list_head, %struct.anon_vma*, %struct.vm_operations_struct*, i64, %struct.file*, i8*, %struct.atomic64_t, %struct.mempolicy*, %struct.vm_userfaultfd_ctx }
+%struct.pgprot = type { i64 }
+%struct.anon.10 = type { %struct.rb_node, i64 }
+%struct.anon_vma = type opaque
+%struct.vm_userfaultfd_ctx = type { %struct.userfaultfd_ctx* }
+%struct.userfaultfd_ctx = type opaque
+%struct.pgd_t = type { i64 }
+%struct.mm_rss_stat = type { [4 x %struct.atomic64_t] }
+%struct.linux_binfmt = type opaque
+%struct.mm_context_t = type { i64, %struct.atomic64_t, %struct.rw_semaphore, %struct.ldt_struct*, i16, %struct.mutex, i8*, %struct.vdso_image*, %struct.atomic_t, i16, i16, i8* }
+%struct.ldt_struct = type opaque
+%struct.vdso_image = type opaque
+%struct.core_state = type { %struct.atomic_t, %struct.core_thread, %struct.completion }
+%struct.core_thread = type { %struct.task_struct*, %struct.core_thread* }
+%struct.kioctx_table = type opaque
+%struct.mmu_notifier_mm = type opaque
+%struct.uprobes_state = type { %struct.xol_area* }
+%struct.xol_area = type opaque
+%struct.vmacache = type { i64, [4 x %struct.vm_area_struct*] }
+%struct.task_rss_stat = type { i32, [4 x i32] }
+%struct.restart_block = type { i64 (%struct.restart_block*)*, %union.anon.11 }
+%union.anon.11 = type { %struct.anon.12 }
+%struct.anon.12 = type { i32*, i32, i32, i32, i64, i32* }
+%struct.pid = type { %struct.atomic_t, i32, [4 x %struct.hlist_head], %struct.callback_head, [1 x %struct.upid] }
+%struct.upid = type { i32, %struct.pid_namespace* }
+%struct.pid_namespace = type opaque
+%struct.prev_cputime = type { i64, i64, %struct.raw_spinlock }
+%struct.task_cputime = type { i64, i64, i64 }
+%struct.nameidata = type opaque
+%struct.sysv_sem = type { %struct.sem_undo_list* }
+%struct.sem_undo_list = type opaque
+%struct.sysv_shm = type { %struct.list_head }
+%struct.fs_struct = type opaque
+%struct.files_struct = type opaque
+%struct.nsproxy = type opaque
+%struct.signal_struct = type opaque
+%struct.sighand_struct = type opaque
+%struct.sigset_t = type { [1 x i64] }
+%struct.sigpending = type { %struct.list_head, %struct.sigset_t }
+%struct.audit_context = type opaque
+%struct.seccomp = type { i32, %struct.seccomp_filter* }
+%struct.seccomp_filter = type opaque
+%struct.raw_spinlock = type { %struct.qspinlock }
+%struct.qspinlock = type { %union.anon.1 }
+%union.anon.1 = type { %struct.atomic_t }
+%struct.wake_q_node = type { %struct.wake_q_node* }
+%struct.rb_root_cached = type { %struct.rb_root, %struct.rb_node* }
+%struct.rt_mutex_waiter = type opaque
+%struct.bio_list = type opaque
+%struct.blk_plug = type opaque
+%struct.reclaim_state = type opaque
+%struct.io_context = type { %struct.atomic64_t, %struct.atomic_t, %struct.atomic_t, %struct.spinlock, i16, i32, i64, %struct.radix_tree_root, %struct.io_cq*, %struct.hlist_head, %struct.work_struct }
+%struct.radix_tree_root = type { %struct.spinlock, i32, %struct.radix_tree_node* }
+%struct.radix_tree_node = type { i8, i8, i8, i8, %struct.radix_tree_node*, %struct.radix_tree_root*, %union.anon.3, [64 x i8*], [3 x [1 x i64]] }
+%union.anon.3 = type { %struct.list_head }
+%struct.io_cq = type { %struct.request_queue*, %struct.io_context*, %union.anon.16, %union.anon.17, i32 }
+%union.anon.16 = type { %struct.list_head }
+%union.anon.17 = type { %struct.hlist_node }
+%struct.siginfo = type { i32, i32, i32, %union.anon.18 }
+%union.anon.18 = type { %struct.anon.22, [80 x i8] }
+%struct.anon.22 = type { i32, i32, i32, i64, i64 }
+%struct.task_io_accounting = type { i64, i64, i64, i64, i64, i64, i64 }
+%struct.nodemask_t = type { [1 x i64] }
+%struct.seqcount = type { i32 }
+%struct.css_set = type opaque
+%struct.robust_list_head = type opaque
+%struct.compat_robust_list_head = type opaque
+%struct.futex_pi_state = type opaque
+%struct.perf_event_context = type opaque
+%struct.mempolicy = type opaque
+%struct.numa_group = type opaque
+%struct.rseq = type { i32, i32, %union.anon.29, i32, [12 x i8] }
+%union.anon.29 = type { i64 }
+%struct.tlbflush_unmap_batch = type { %struct.arch_tlbflush_unmap_batch, i8, i8 }
+%struct.arch_tlbflush_unmap_batch = type { %struct.cpumask }
+%struct.pipe_inode_info = type opaque
+%struct.page_frag = type { %struct.page*, i32, i32 }
+%struct.task_delay_info = type opaque
+%struct.ftrace_ret_stack = type opaque
+%struct.uprobe_task = type { i32, %union.anon.30, %struct.uprobe*, i64, %struct.return_instance*, i32 }
+%union.anon.30 = type { %struct.anon.31 }
+%struct.anon.31 = type { %struct.arch_uprobe_task, i64 }
+%struct.arch_uprobe_task = type { i64, i32, i32 }
+%struct.uprobe = type opaque
+%struct.return_instance = type { %struct.uprobe*, i64, i64, i64, i8, %struct.return_instance* }
+%struct.vm_struct = type { %struct.vm_struct*, i8*, i64, i64, %struct.page**, i32, i64, i8* }
+%struct.thread_struct = type { [3 x %struct.desc_struct], i64, i16, i16, i16, i16, i64, i64, [4 x %struct.perf_event*], i64, i64, i64, i64, i64, i64*, i64, i32, %struct.mm_segment_t, i8, [31 x i8], %struct.fpu }
+%struct.desc_struct = type { i16, i16, i32 }
+%struct.perf_event = type opaque
+%struct.mm_segment_t = type { i64 }
+%struct.fpu = type { i32, i8, [59 x i8], %union.fpregs_state }
+%union.fpregs_state = type { %struct.xregs_state, [3520 x i8] }
+%struct.xregs_state = type { %struct.fxregs_state, %struct.xstate_header, [0 x i8] }
+%struct.fxregs_state = type { i16, i16, i16, i16, %union.anon.33, i32, i32, [32 x i32], [64 x i32], [12 x i32], %union.anon.36 }
+%union.anon.33 = type { %struct.anon.34 }
+%struct.anon.34 = type { i64, i64 }
+%union.anon.36 = type { [12 x i32] }
+%struct.xstate_header = type { i64, i64, [6 x i64] }
+%struct.uuid_t = type { [16 x i8] }
+%struct.dentry_operations = type { i32 (%struct.dentry*, i32)*, i32 (%struct.dentry*, i32)*, i32 (%struct.dentry*, %struct.qstr*)*, i32 (%struct.dentry*, i32, i8*, %struct.qstr*)*, i32 (%struct.dentry*)*, i32 (%struct.dentry*)*, void (%struct.dentry*)*, void (%struct.dentry*)*, void (%struct.dentry*, %struct.inode*)*, i8* (%struct.dentry*, i8*, i32)*, %struct.vfsmount* (%struct.path*)*, i32 (%struct.path*, i1)*, %struct.dentry* (%struct.dentry*, %struct.inode*)*, [24 x i8] }
+%struct.qstr = type { %union.anon.5, i8* }
+%union.anon.5 = type { i64 }
+%struct.shrinker = type { i64 (%struct.shrinker*, %struct.shrink_control*)*, i64 (%struct.shrinker*, %struct.shrink_control*)*, i64, i32, i32, %struct.list_head, i32, %struct.atomic64_t* }
+%struct.workqueue_struct = type opaque
+%struct.hlist_head = type { %struct.hlist_node* }
+%struct.user_namespace = type opaque
+%struct.list_lru = type { %struct.list_lru_node*, %struct.list_head, i32 }
+%struct.list_lru_node = type { %struct.spinlock, %struct.list_lru_one, %struct.list_lru_memcg*, i64, [16 x i8] }
+%struct.list_lru_one = type { %struct.list_head, i64 }
+%struct.list_lru_memcg = type { %struct.callback_head, [0 x %struct.list_lru_one*] }
+%struct.work_struct = type { %struct.atomic64_t, %struct.list_head, void (%struct.work_struct*)* }
+%union.anon.48 = type { i32 }
+%struct.timespec64 = type { i64, i64 }
+%struct.rw_semaphore = type { %struct.atomic64_t, %struct.list_head, %struct.raw_spinlock, %struct.optimistic_spin_queue, %struct.task_struct* }
+%struct.optimistic_spin_queue = type { %struct.atomic_t }
+%struct.hlist_node = type { %struct.hlist_node*, %struct.hlist_node** }
+%struct.bdi_writeback = type opaque
+%union.anon.49 = type { %struct.callback_head }
+%struct.file_lock_context = type { %struct.spinlock, %struct.list_head, %struct.list_head, %struct.list_head }
+%struct.address_space = type { %struct.inode*, %struct.radix_tree_root, %struct.atomic_t, %struct.rb_root_cached, %struct.rw_semaphore, i64, i64, i64, %struct.address_space_operations*, i64, %struct.spinlock, i32, %struct.list_head, i8*, i32 }
+%struct.address_space_operations = type { i32 (%struct.page*, %struct.writeback_control*)*, i32 (%struct.file*, %struct.page*)*, i32 (%struct.address_space*, %struct.writeback_control*)*, i32 (%struct.page*)*, i32 (%struct.file*, %struct.address_space*, %struct.list_head*, i32)*, i32 (%struct.file*, %struct.address_space*, i64, i32, i32, %struct.page**, i8**)*, i32 (%struct.file*, %struct.address_space*, i64, i32, i32, %struct.page*, i8*)*, i64 (%struct.address_space*, i64)*, void (%struct.page*, i32, i32)*, i32 (%struct.page*, i32)*, void (%struct.page*)*, i64 (%struct.kiocb*, %struct.iov_iter*)*, i32 (%struct.address_space*, %struct.page*, %struct.page*, i32)*, i1 (%struct.page*, i32)*, void (%struct.page*)*, i32 (%struct.page*)*, i32 (%struct.page*, i64, i64)*, void (%struct.page*, i8*, i8*)*, i32 (%struct.address_space*, %struct.page*)*, i32 (%struct.swap_info_struct*, %struct.file*, i64*)*, void (%struct.file*)* }
+%struct.kiocb = type { %struct.file*, i64, void (%struct.kiocb*, i64, i64)*, i8*, i32, i16, i16 }
+%struct.iov_iter = type opaque
+%struct.swap_info_struct = type opaque
+%union.anon.54 = type { %struct.pipe_inode_info* }
+%struct.fsnotify_mark_connector = type opaque
+%struct.fscrypt_info = type opaque
+%struct.file_operations = type { %struct.module*, i64 (%struct.file*, i64, i32)*, i64 (%struct.file*, i8*, i64, i64*)*, i64 (%struct.file*, i8*, i64, i64*)*, i64 (%struct.kiocb*, %struct.iov_iter*)*, i64 (%struct.kiocb*, %struct.iov_iter*)*, i32 (%struct.file*, %struct.dir_context*)*, i32 (%struct.file*, %struct.dir_context*)*, i32 (%struct.file*, %struct.poll_table_struct*)*, i64 (%struct.file*, i32, i64)*, i64 (%struct.file*, i32, i64)*, i32 (%struct.file*, %struct.vm_area_struct*)*, i64, i32 (%struct.inode*, %struct.file*)*, i32 (%struct.file*, i8*)*, i32 (%struct.inode*, %struct.file*)*, i32 (%struct.file*, i64, i64, i32)*, i32 (i32, %struct.file*, i32)*, i32 (%struct.file*, i32, %struct.file_lock*)*, i64 (%struct.file*, %struct.page*, i32, i64, i64*, i32)*, i64 (%struct.file*, i64, i64, i64, i64)*, i32 (i32)*, i32 (%struct.file*, i32, %struct.file_lock*)*, i64 (%struct.pipe_inode_info*, %struct.file*, i64*, i64, i32)*, i64 (%struct.file*, i64*, %struct.pipe_inode_info*, i64, i32)*, i32 (%struct.file*, i64, %struct.file_lock**, i8**)*, i64 (%struct.file*, i32, i64, i64)*, void (%struct.seq_file*, %struct.file*)*, i64 (%struct.file*, i64, %struct.file*, i64, i64, i32)*, i32 (%struct.file*, i64, %struct.file*, i64, i64)*, i32 (%struct.file*, i64, %struct.file*, i64, i64)*, i32 (%struct.file*, i64, i64, i32)* }
+%struct.dir_context = type { i32 (%struct.dir_context*, i8*, i32, i64, i64, i32)*, i64 }
+%struct.poll_table_struct = type opaque
+%struct.file_lock = type { %struct.file_lock*, %struct.list_head, %struct.hlist_node, %struct.list_head, i8*, i32, i8, i32, i32, %struct.wait_queue_head, %struct.file*, i64, i64, %struct.fasync_struct*, i64, i64, %struct.file_lock_operations*, %struct.lock_manager_operations*, %union.anon.52 }
+%struct.fasync_struct = type { %struct.rwlock_t, i32, i32, %struct.fasync_struct*, %struct.file*, %struct.callback_head }
+%struct.rwlock_t = type { %struct.qrwlock }
+%struct.qrwlock = type { %union.anon.50, %struct.qspinlock }
+%union.anon.50 = type { %struct.atomic_t }
+%struct.file_lock_operations = type { void (%struct.file_lock*, %struct.file_lock*)*, void (%struct.file_lock*)* }
+%struct.lock_manager_operations = type { i32 (%struct.file_lock*, %struct.file_lock*)*, i64 (%struct.file_lock*)*, i8* (i8*)*, void (i8*)*, void (%struct.file_lock*)*, i32 (%struct.file_lock*, i32)*, i1 (%struct.file_lock*)*, i32 (%struct.file_lock*, i32, %struct.list_head*)*, void (%struct.file_lock*, i8**)* }
+%union.anon.52 = type { %struct.nfs_lock_info }
+%struct.nfs_lock_info = type { i32, %struct.nlm_lockowner*, %struct.list_head }
+%struct.nlm_lockowner = type opaque
+%struct.atomic64_t = type { i64 }
+%struct.fown_struct = type { %struct.rwlock_t, %struct.pid*, i32, %struct.kuid_t, %struct.kuid_t, i32 }
+%struct.cred = type { %struct.atomic_t, %struct.kuid_t, %struct.kgid_t, %struct.kuid_t, %struct.kgid_t, %struct.kuid_t, %struct.kgid_t, %struct.kuid_t, %struct.kgid_t, i32, %struct.kernel_cap_struct, %struct.kernel_cap_struct, %struct.kernel_cap_struct, %struct.kernel_cap_struct, %struct.kernel_cap_struct, i8, %struct.key*, %struct.key*, %struct.key*, %struct.key*, i8*, %struct.user_struct*, %struct.user_namespace*, %struct.group_info*, %struct.callback_head }
+%struct.kernel_cap_struct = type { [2 x i32] }
+%struct.key = type { %struct.refcount_struct, i32, %union.anon.60, %struct.rw_semaphore, %struct.key_user*, i8*, %union.anon.61, i64, %struct.kuid_t, %struct.kgid_t, i32, i16, i16, i16, i64, %union.anon.62, %union.anon.64, %struct.key_restriction* }
+%struct.refcount_struct = type { %struct.atomic_t }
+%union.anon.60 = type { %struct.rb_node }
+%struct.key_user = type opaque
+%union.anon.61 = type { i64 }
+%union.anon.62 = type { %struct.keyring_index_key }
+%struct.keyring_index_key = type { %struct.key_type*, i8*, i64 }
+%struct.key_type = type opaque
+%union.anon.64 = type { %union.key_payload }
+%union.key_payload = type { [4 x i8*] }
+%struct.key_restriction = type { i32 (%struct.key*, %struct.key_type*, %union.key_payload*, %struct.key*)*, %struct.key*, %struct.key_type* }
+%struct.user_struct = type { %struct.refcount_struct, %struct.atomic_t, %struct.atomic_t, %struct.atomic_t, %struct.atomic64_t, i64, i64, i64, %struct.atomic64_t, %struct.key*, %struct.key*, %struct.hlist_node, %struct.kuid_t, %struct.atomic64_t, %struct.ratelimit_state }
+%struct.ratelimit_state = type { %struct.raw_spinlock, i32, i32, i32, i32, i64, i64 }
+%struct.group_info = type { %struct.atomic_t, i32, [0 x %struct.kgid_t] }
+%struct.file_ra_state = type { i64, i32, i32, i32, i32, i64 }
+%struct.seq_file = type { i8*, i64, i64, i64, i64, i64, i64, i64, %struct.mutex, %struct.seq_operations*, i32, %struct.file*, i8* }
+%struct.seq_operations = type { i8* (%struct.seq_file*, i64*)*, void (%struct.seq_file*, i8*)*, i8* (%struct.seq_file*, i8*, i64*)*, i32 (%struct.seq_file*, i8*)* }
+%struct.vm_operations_struct = type opaque
+%struct.kernfs_open_node = type opaque
+%union.kernfs_node_id = type { i64 }
+%struct.kernfs_iattrs = type opaque
+%struct.kref = type { %struct.refcount_struct }
+%struct.device_type = type { i8*, %struct.attribute_group**, i32 (%struct.device*, %struct.kobj_uevent_env*)*, i8* (%struct.device*, i16*, %struct.kuid_t*, %struct.kgid_t*)*, void (%struct.device*)*, %struct.dev_pm_ops* }
+%struct.dev_pm_ops = type { i32 (%struct.device*)*, void (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)* }
+%struct.bus_type = type { i8*, i8*, %struct.device*, %struct.attribute_group**, %struct.attribute_group**, %struct.attribute_group**, i32 (%struct.device*, %struct.device_driver*)*, i32 (%struct.device*, %struct.kobj_uevent_env*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, void (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*, i32)*, i32 (%struct.device*)*, i32 (%struct.device*)*, i32 (%struct.device*)*, %struct.dev_pm_ops*, %struct.iommu_ops*, %struct.subsys_private*, %struct.lock_class_key, i8 }
+%struct.iommu_ops = type opaque
+%struct.subsys_private = type opaque
+%struct.device_driver = type { i8*, %struct.bus_type*, %struct.module*, i8*, i8, i32, %struct.of_device_id*, %struct.acpi_device_id*, i32 (%struct.device*)*, i32 (%struct.device*)*, void (%struct.device*)*, i32 (%struct.device*, i32)*, i32 (%struct.device*)*, %struct.attribute_group**, %struct.dev_pm_ops*, void (%struct.device*)*, %struct.driver_private* }
+%struct.of_device_id = type opaque
+%struct.acpi_device_id = type opaque
+%struct.driver_private = type opaque
+%struct.dev_links_info = type { %struct.list_head, %struct.list_head, i32 }
+%struct.dev_pm_info = type { %struct.pm_message, i16, i32, %struct.spinlock, %struct.list_head, %struct.completion, %struct.wakeup_source*, i8, %struct.timer_list, i64, %struct.work_struct, %struct.wait_queue_head, %struct.wake_irq*, %struct.atomic_t, %struct.atomic_t, i16, i32, i32, i32, i32, i32, i64, i64, i64, i64, %struct.pm_subsys_data*, void (%struct.device*, i32)*, %struct.dev_pm_qos* }
+%struct.pm_message = type { i32 }
+%struct.wakeup_source = type { i8*, %struct.list_head, %struct.spinlock, %struct.wake_irq*, %struct.timer_list, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i64, i8 }
+%struct.wake_irq = type opaque
+%struct.pm_subsys_data = type { %struct.spinlock, i32, %struct.list_head }
+%struct.dev_pm_qos = type opaque
+%struct.dev_pm_domain = type { %struct.dev_pm_ops, void (%struct.device*, i1)*, i32 (%struct.device*)*, void (%struct.device*)*, void (%struct.device*)* }
+%struct.irq_domain = type opaque
+%struct.dev_pin_info = type opaque
+%struct.dma_map_ops = type opaque
+%struct.device_dma_parameters = type { i32, i64 }
+%struct.dma_coherent_mem = type opaque
+%struct.dev_archdata = type { i8* }
+%struct.device_node = type opaque
+%struct.fwnode_handle = type { %struct.fwnode_handle*, %struct.fwnode_operations* }
+%struct.fwnode_operations = type { %struct.fwnode_handle* (%struct.fwnode_handle*)*, void (%struct.fwnode_handle*)*, i1 (%struct.fwnode_handle*)*, i8* (%struct.fwnode_handle*, %struct.device*)*, i1 (%struct.fwnode_handle*, i8*)*, i32 (%struct.fwnode_handle*, i8*, i32, i8*, i64)*, i32 (%struct.fwnode_handle*, i8*, i8**, i64)*, %struct.fwnode_handle* (%struct.fwnode_handle*)*, %struct.fwnode_handle* (%struct.fwnode_handle*, %struct.fwnode_handle*)*, %struct.fwnode_handle* (%struct.fwnode_handle*, i8*)*, i32 (%struct.fwnode_handle*, i8*, i8*, i32, i32, %struct.fwnode_reference_args*)*, %struct.fwnode_handle* (%struct.fwnode_handle*, %struct.fwnode_handle*)*, %struct.fwnode_handle* (%struct.fwnode_handle*)*, %struct.fwnode_handle* (%struct.fwnode_handle*)*, i32 (%struct.fwnode_handle*, %struct.fwnode_endpoint*)* }
+%struct.fwnode_reference_args = type { %struct.fwnode_handle*, i32, [8 x i64] }
+%struct.fwnode_endpoint = type { i32, i32, %struct.fwnode_handle* }
+%struct.spinlock = type { %union.anon.0 }
+%union.anon.0 = type { %struct.raw_spinlock }
+%struct.list_head = type { %struct.list_head*, %struct.list_head* }
+%struct.klist_node = type { i8*, %struct.list_head, %struct.kref }
+%struct.class = type { i8*, %struct.module*, %struct.attribute_group**, %struct.attribute_group**, %struct.kobject*, i32 (%struct.device*, %struct.kobj_uevent_env*)*, i8* (%struct.device*, i16*)*, void (%struct.class*)*, void (%struct.device*)*, i32 (%struct.device*)*, %struct.kobj_ns_type_operations*, i8* (%struct.device*)*, void (%struct.device*, %struct.kuid_t*, %struct.kgid_t*)*, %struct.dev_pm_ops*, %struct.subsys_private* }
+%struct.attribute_group = type { i8*, i16 (%struct.kobject*, %struct.attribute*, i32)*, i16 (%struct.kobject*, %struct.bin_attribute*, i32)*, %struct.attribute**, %struct.bin_attribute** }
+%struct.bin_attribute = type { %struct.attribute, i64, i8*, i64 (%struct.file*, %struct.kobject*, %struct.bin_attribute*, i8*, i64, i64)*, i64 (%struct.file*, %struct.kobject*, %struct.bin_attribute*, i8*, i64, i64)*, i32 (%struct.file*, %struct.kobject*, %struct.bin_attribute*, %struct.vm_area_struct*)* }
+%struct.iommu_group = type opaque
+%struct.iommu_fwspec = type opaque
+%struct.pinctrl = type opaque
+%struct.dentry = type { i32, %struct.seqcount, %struct.hlist_bl_node, %struct.dentry*, %struct.qstr, %struct.inode*, [32 x i8], %struct.lockref, %struct.dentry_operations*, %struct.super_block*, i64, i8*, %union.anon.57, %struct.list_head, %struct.list_head, %union.anon.58 }
+%struct.lockref = type { %union.anon.55 }
+%union.anon.55 = type { i64 }
+%union.anon.57 = type { %struct.list_head }
+%union.anon.58 = type { %struct.hlist_node }
+%struct.debugfs_regset32 = type { %struct.debugfs_reg32*, i32, i8* }
+%struct.completion = type { i32, %struct.wait_queue_head }
+%struct.atomic_t = type { i32 }
+%struct.c8sectpfe_hw = type { i32, i32, i32, i32, i32, i32, i32 }
+%struct.c8sectpfe = type opaque
+%struct.mutex = type { %struct.atomic64_t, %struct.spinlock, %struct.optimistic_spin_queue, %struct.list_head }
+%struct.timer_list = type { %struct.hlist_node, i64, void (%struct.timer_list*)*, i32 }
+%struct.channel_info = type { i32, i8, i8, i8, i32, i32, i32, %struct.i2c_adapter*, %struct.i2c_adapter*, %struct.i2c_adapter*, %struct.i2c_client*, %struct.dvb_frontend*, %struct.pinctrl_state*, i32, i32, i8*, i8*, i64, i8*, i8*, i64, i64, %struct.completion, %struct.tasklet_struct, %struct.c8sectpfei*, i8* }
+%struct.i2c_adapter = type opaque
+%struct.i2c_client = type opaque
+%struct.dvb_frontend = type opaque
+%struct.pinctrl_state = type opaque
+%struct.tasklet_struct = type { %struct.tasklet_struct*, i64, %struct.atomic_t, void (i64)*, i64 }
+%struct.clk = type opaque
+
+@.str = private unnamed_addr constant [10 x i8] c"c8sectpfe\00", align 1
+@fei_sys_regs = internal constant [183 x %struct.debugfs_reg32] [%struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.3, i32 0, i32 0), i64 0 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.4, i32 0, i32 0), i64 8 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.5, i32 0, i32 0), i64 16 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.6, i32 0, i32 0), i64 32 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([16 x i8], [16 x i8]* @.str.7, i32 0, i32 0), i64 48 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.8, i32 0, i32 0), i64 127 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([16 x i8], [16 x i8]* @.str.9, i32 0, i32 0), i64 56 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([15 x i8], [15 x i8]* @.str.10, i32 0, i32 0), i64 512 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([16 x i8], [16 x i8]* @.str.11, i32 0, i32 0), i64 516 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.12, i32 0, i32 0), i64 520 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([18 x i8], [18 x i8]* @.str.13, i32 0, i32 0), i64 524 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.14, i32 0, i32 0), i64 528 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([16 x i8], [16 x i8]* @.str.15, i32 0, i32 0), i64 532 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([15 x i8], [15 x i8]* @.str.16, i32 0, i32 0), i64 536 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.17, i32 0, i32 0), i64 4096 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.18, i32 0, i32 0), i64 4104 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.19, i32 0, i32 0), i64 4108 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.20, i32 0, i32 0), i64 4112 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.21, i32 0, i32 0), i64 4116 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.22, i32 0, i32 0), i64 4120 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.23, i32 0, i32 0), i64 4124 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.24, i32 0, i32 0), i64 4128 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.25, i32 0, i32 0), i64 4132 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.26, i32 0, i32 0), i64 4136 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.27, i32 0, i32 0), i64 4140 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.28, i32 0, i32 0), i64 4144 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.29, i32 0, i32 0), i64 4160 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.30, i32 0, i32 0), i64 4168 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.31, i32 0, i32 0), i64 4172 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.32, i32 0, i32 0), i64 4176 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.33, i32 0, i32 0), i64 4180 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.34, i32 0, i32 0), i64 4184 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.35, i32 0, i32 0), i64 4188 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.36, i32 0, i32 0), i64 4192 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.37, i32 0, i32 0), i64 4196 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.38, i32 0, i32 0), i64 4200 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.39, i32 0, i32 0), i64 4204 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.40, i32 0, i32 0), i64 4208 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.41, i32 0, i32 0), i64 4224 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.42, i32 0, i32 0), i64 4232 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.43, i32 0, i32 0), i64 4236 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.44, i32 0, i32 0), i64 4240 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.45, i32 0, i32 0), i64 4244 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.46, i32 0, i32 0), i64 4248 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.47, i32 0, i32 0), i64 4252 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.48, i32 0, i32 0), i64 4256 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.49, i32 0, i32 0), i64 4260 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.50, i32 0, i32 0), i64 4264 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.51, i32 0, i32 0), i64 4268 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.52, i32 0, i32 0), i64 4272 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.53, i32 0, i32 0), i64 4288 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.54, i32 0, i32 0), i64 4296 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.55, i32 0, i32 0), i64 4300 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.56, i32 0, i32 0), i64 4304 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.57, i32 0, i32 0), i64 4308 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.58, i32 0, i32 0), i64 4312 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.59, i32 0, i32 0), i64 4316 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.60, i32 0, i32 0), i64 4320 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.61, i32 0, i32 0), i64 4324 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.62, i32 0, i32 0), i64 4328 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.63, i32 0, i32 0), i64 4332 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.64, i32 0, i32 0), i64 4336 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.65, i32 0, i32 0), i64 4352 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.66, i32 0, i32 0), i64 4360 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.67, i32 0, i32 0), i64 4364 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.68, i32 0, i32 0), i64 4368 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.69, i32 0, i32 0), i64 4372 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.70, i32 0, i32 0), i64 4376 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.71, i32 0, i32 0), i64 4380 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.72, i32 0, i32 0), i64 4384 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.73, i32 0, i32 0), i64 4388 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.74, i32 0, i32 0), i64 4392 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.75, i32 0, i32 0), i64 4396 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.76, i32 0, i32 0), i64 4400 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.77, i32 0, i32 0), i64 4416 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.78, i32 0, i32 0), i64 4424 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.79, i32 0, i32 0), i64 4428 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.80, i32 0, i32 0), i64 4432 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.81, i32 0, i32 0), i64 4436 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.82, i32 0, i32 0), i64 4440 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.83, i32 0, i32 0), i64 4444 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.84, i32 0, i32 0), i64 4448 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.85, i32 0, i32 0), i64 4452 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.86, i32 0, i32 0), i64 4456 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.87, i32 0, i32 0), i64 4460 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.88, i32 0, i32 0), i64 4464 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.89, i32 0, i32 0), i64 4480 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.90, i32 0, i32 0), i64 4488 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.91, i32 0, i32 0), i64 4492 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.92, i32 0, i32 0), i64 4496 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.93, i32 0, i32 0), i64 4500 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.94, i32 0, i32 0), i64 4504 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.95, i32 0, i32 0), i64 4508 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.96, i32 0, i32 0), i64 4512 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.97, i32 0, i32 0), i64 4516 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.98, i32 0, i32 0), i64 4520 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.99, i32 0, i32 0), i64 4524 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.100, i32 0, i32 0), i64 4528 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([11 x i8], [11 x i8]* @.str.101, i32 0, i32 0), i64 49152 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([12 x i8], [12 x i8]* @.str.102, i32 0, i32 0), i64 49156 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([12 x i8], [12 x i8]* @.str.103, i32 0, i32 0), i64 49160 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([11 x i8], [11 x i8]* @.str.104, i32 0, i32 0), i64 49184 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str.105, i32 0, i32 0), i64 64768 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.106, i32 0, i32 0), i64 64896 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.107, i32 0, i32 0), i64 65024 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.108, i32 0, i32 0), i64 65152 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([18 x i8], [18 x i8]* @.str.109, i32 0, i32 0), i64 65408 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.110, i32 0, i32 0), i64 65416 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.111, i32 0, i32 0), i64 65420 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str.112, i32 0, i32 0), i64 65424 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.113, i32 0, i32 0), i64 65448 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.114, i32 0, i32 0), i64 65452 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.115, i32 0, i32 0), i64 65456 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([18 x i8], [18 x i8]* @.str.116, i32 0, i32 0), i64 65460 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([18 x i8], [18 x i8]* @.str.117, i32 0, i32 0), i64 65468 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.118, i32 0, i32 0), i64 65472 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.119, i32 0, i32 0), i64 65480 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.120, i32 0, i32 0), i64 65488 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([18 x i8], [18 x i8]* @.str.121, i32 0, i32 0), i64 65496 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([23 x i8], [23 x i8]* @.str.122, i32 0, i32 0), i64 65504 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.123, i32 0, i32 0), i64 65508 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.124, i32 0, i32 0), i64 65512 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.125, i32 0, i32 0), i64 65516 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.126, i32 0, i32 0), i64 65520 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([16 x i8], [16 x i8]* @.str.127, i32 0, i32 0), i64 65524 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.128, i32 0, i32 0), i64 65528 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str.129, i32 0, i32 0), i64 65532 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.130, i32 0, i32 0), i64 32768 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([16 x i8], [16 x i8]* @.str.131, i32 0, i32 0), i64 32772 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.132, i32 0, i32 0), i64 32776 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([16 x i8], [16 x i8]* @.str.133, i32 0, i32 0), i64 32780 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.134, i32 0, i32 0), i64 32784 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.135, i32 0, i32 0), i64 32788 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.136, i32 0, i32 0), i64 32792 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.137, i32 0, i32 0), i64 32796 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.138, i32 0, i32 0), i64 32800 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.139, i32 0, i32 0), i64 32804 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.140, i32 0, i32 0), i64 32808 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.141, i32 0, i32 0), i64 32812 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.142, i32 0, i32 0), i64 32816 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.143, i32 0, i32 0), i64 32820 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.144, i32 0, i32 0), i64 32824 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.145, i32 0, i32 0), i64 32828 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.146, i32 0, i32 0), i64 32832 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.147, i32 0, i32 0), i64 32836 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.148, i32 0, i32 0), i64 32840 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.149, i32 0, i32 0), i64 32844 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.150, i32 0, i32 0), i64 32848 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.151, i32 0, i32 0), i64 32852 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.152, i32 0, i32 0), i64 32856 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.153, i32 0, i32 0), i64 32860 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.154, i32 0, i32 0), i64 32864 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.155, i32 0, i32 0), i64 32868 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.156, i32 0, i32 0), i64 32872 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.157, i32 0, i32 0), i64 32784 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.158, i32 0, i32 0), i64 32788 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.159, i32 0, i32 0), i64 10240 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.160, i32 0, i32 0), i64 10244 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.161, i32 0, i32 0), i64 10248 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.162, i32 0, i32 0), i64 10252 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.163, i32 0, i32 0), i64 10256 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.164, i32 0, i32 0), i64 10260 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.165, i32 0, i32 0), i64 10264 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.166, i32 0, i32 0), i64 10268 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.167, i32 0, i32 0), i64 10272 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.168, i32 0, i32 0), i64 10276 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.169, i32 0, i32 0), i64 10280 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.170, i32 0, i32 0), i64 10284 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.171, i32 0, i32 0), i64 10288 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.172, i32 0, i32 0), i64 10292 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.173, i32 0, i32 0), i64 10296 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.174, i32 0, i32 0), i64 10300 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.175, i32 0, i32 0), i64 10304 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.176, i32 0, i32 0), i64 10308 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.177, i32 0, i32 0), i64 10312 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.178, i32 0, i32 0), i64 10316 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.179, i32 0, i32 0), i64 10320 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.180, i32 0, i32 0), i64 10324 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.181, i32 0, i32 0), i64 10328 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.182, i32 0, i32 0), i64 10496 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.183, i32 0, i32 0), i64 10504 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str.184, i32 0, i32 0), i64 10512 }, %struct.debugfs_reg32 { i8* getelementptr inbounds ([18 x i8], [18 x i8]* @.str.185, i32 0, i32 0), i64 10516 }], align 16
+@.str.1 = private unnamed_addr constant [10 x i8] c"registers\00", align 1
+@.str.2 = private unnamed_addr constant [43 x i8] c"%s not able to create 'registers' debugfs\0A\00", align 1
+@__func__.c8sectpfe_debugfs_init = private unnamed_addr constant [23 x i8] c"c8sectpfe_debugfs_init\00", align 1
+@.str.3 = private unnamed_addr constant [21 x i8] c"SYS_INPUT_ERR_STATUS\00", align 1
+@.str.4 = private unnamed_addr constant [21 x i8] c"SYS_OTHER_ERR_STATUS\00", align 1
+@.str.5 = private unnamed_addr constant [19 x i8] c"SYS_INPUT_ERR_MASK\00", align 1
+@.str.6 = private unnamed_addr constant [14 x i8] c"SYS_DMA_ROUTE\00", align 1
+@.str.7 = private unnamed_addr constant [16 x i8] c"SYS_INPUT_CLKEN\00", align 1
+@.str.8 = private unnamed_addr constant [14 x i8] c"IBENABLE_MASK\00", align 1
+@.str.9 = private unnamed_addr constant [16 x i8] c"SYS_OTHER_CLKEN\00", align 1
+@.str.10 = private unnamed_addr constant [15 x i8] c"SYS_CFG_NUM_IB\00", align 1
+@.str.11 = private unnamed_addr constant [16 x i8] c"SYS_CFG_NUM_MIB\00", align 1
+@.str.12 = private unnamed_addr constant [17 x i8] c"SYS_CFG_NUM_SWTS\00", align 1
+@.str.13 = private unnamed_addr constant [18 x i8] c"SYS_CFG_NUM_TSOUT\00", align 1
+@.str.14 = private unnamed_addr constant [17 x i8] c"SYS_CFG_NUM_CCSC\00", align 1
+@.str.15 = private unnamed_addr constant [16 x i8] c"SYS_CFG_NUM_RAM\00", align 1
+@.str.16 = private unnamed_addr constant [15 x i8] c"SYS_CFG_NUM_TP\00", align 1
+@.str.17 = private unnamed_addr constant [27 x i8] c"C8SECTPFE_IB_IP_FMT_CFG(0)\00", align 1
+@.str.18 = private unnamed_addr constant [29 x i8] c"C8SECTPFE_IB_TAGBYTES_CFG(0)\00", align 1
+@.str.19 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PID_SET(0)\00", align 1
+@.str.20 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PKT_LEN(0)\00", align 1
+@.str.21 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_BUFF_STRT(0)\00", align 1
+@.str.22 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_BUFF_END(0)\00", align 1
+@.str.23 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_READ_PNT(0)\00", align 1
+@.str.24 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_WRT_PNT(0)\00", align 1
+@.str.25 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_PRI_THRLD(0)\00", align 1
+@.str.26 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_STAT(0)\00", align 1
+@.str.27 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_MASK(0)\00", align 1
+@.str.28 = private unnamed_addr constant [20 x i8] c"C8SECTPFE_IB_SYS(0)\00", align 1
+@.str.29 = private unnamed_addr constant [27 x i8] c"C8SECTPFE_IB_IP_FMT_CFG(1)\00", align 1
+@.str.30 = private unnamed_addr constant [29 x i8] c"C8SECTPFE_IB_TAGBYTES_CFG(1)\00", align 1
+@.str.31 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PID_SET(1)\00", align 1
+@.str.32 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PKT_LEN(1)\00", align 1
+@.str.33 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_BUFF_STRT(1)\00", align 1
+@.str.34 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_BUFF_END(1)\00", align 1
+@.str.35 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_READ_PNT(1)\00", align 1
+@.str.36 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_WRT_PNT(1)\00", align 1
+@.str.37 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_PRI_THRLD(1)\00", align 1
+@.str.38 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_STAT(1)\00", align 1
+@.str.39 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_MASK(1)\00", align 1
+@.str.40 = private unnamed_addr constant [20 x i8] c"C8SECTPFE_IB_SYS(1)\00", align 1
+@.str.41 = private unnamed_addr constant [27 x i8] c"C8SECTPFE_IB_IP_FMT_CFG(2)\00", align 1
+@.str.42 = private unnamed_addr constant [29 x i8] c"C8SECTPFE_IB_TAGBYTES_CFG(2)\00", align 1
+@.str.43 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PID_SET(2)\00", align 1
+@.str.44 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PKT_LEN(2)\00", align 1
+@.str.45 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_BUFF_STRT(2)\00", align 1
+@.str.46 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_BUFF_END(2)\00", align 1
+@.str.47 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_READ_PNT(2)\00", align 1
+@.str.48 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_WRT_PNT(2)\00", align 1
+@.str.49 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_PRI_THRLD(2)\00", align 1
+@.str.50 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_STAT(2)\00", align 1
+@.str.51 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_MASK(2)\00", align 1
+@.str.52 = private unnamed_addr constant [20 x i8] c"C8SECTPFE_IB_SYS(2)\00", align 1
+@.str.53 = private unnamed_addr constant [27 x i8] c"C8SECTPFE_IB_IP_FMT_CFG(3)\00", align 1
+@.str.54 = private unnamed_addr constant [29 x i8] c"C8SECTPFE_IB_TAGBYTES_CFG(3)\00", align 1
+@.str.55 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PID_SET(3)\00", align 1
+@.str.56 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PKT_LEN(3)\00", align 1
+@.str.57 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_BUFF_STRT(3)\00", align 1
+@.str.58 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_BUFF_END(3)\00", align 1
+@.str.59 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_READ_PNT(3)\00", align 1
+@.str.60 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_WRT_PNT(3)\00", align 1
+@.str.61 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_PRI_THRLD(3)\00", align 1
+@.str.62 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_STAT(3)\00", align 1
+@.str.63 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_MASK(3)\00", align 1
+@.str.64 = private unnamed_addr constant [20 x i8] c"C8SECTPFE_IB_SYS(3)\00", align 1
+@.str.65 = private unnamed_addr constant [27 x i8] c"C8SECTPFE_IB_IP_FMT_CFG(4)\00", align 1
+@.str.66 = private unnamed_addr constant [29 x i8] c"C8SECTPFE_IB_TAGBYTES_CFG(4)\00", align 1
+@.str.67 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PID_SET(4)\00", align 1
+@.str.68 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PKT_LEN(4)\00", align 1
+@.str.69 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_BUFF_STRT(4)\00", align 1
+@.str.70 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_BUFF_END(4)\00", align 1
+@.str.71 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_READ_PNT(4)\00", align 1
+@.str.72 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_WRT_PNT(4)\00", align 1
+@.str.73 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_PRI_THRLD(4)\00", align 1
+@.str.74 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_STAT(4)\00", align 1
+@.str.75 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_MASK(4)\00", align 1
+@.str.76 = private unnamed_addr constant [20 x i8] c"C8SECTPFE_IB_SYS(4)\00", align 1
+@.str.77 = private unnamed_addr constant [27 x i8] c"C8SECTPFE_IB_IP_FMT_CFG(5)\00", align 1
+@.str.78 = private unnamed_addr constant [29 x i8] c"C8SECTPFE_IB_TAGBYTES_CFG(5)\00", align 1
+@.str.79 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PID_SET(5)\00", align 1
+@.str.80 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PKT_LEN(5)\00", align 1
+@.str.81 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_BUFF_STRT(5)\00", align 1
+@.str.82 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_BUFF_END(5)\00", align 1
+@.str.83 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_READ_PNT(5)\00", align 1
+@.str.84 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_WRT_PNT(5)\00", align 1
+@.str.85 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_PRI_THRLD(5)\00", align 1
+@.str.86 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_STAT(5)\00", align 1
+@.str.87 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_MASK(5)\00", align 1
+@.str.88 = private unnamed_addr constant [20 x i8] c"C8SECTPFE_IB_SYS(5)\00", align 1
+@.str.89 = private unnamed_addr constant [27 x i8] c"C8SECTPFE_IB_IP_FMT_CFG(6)\00", align 1
+@.str.90 = private unnamed_addr constant [29 x i8] c"C8SECTPFE_IB_TAGBYTES_CFG(6)\00", align 1
+@.str.91 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PID_SET(6)\00", align 1
+@.str.92 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_PKT_LEN(6)\00", align 1
+@.str.93 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_BUFF_STRT(6)\00", align 1
+@.str.94 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_BUFF_END(6)\00", align 1
+@.str.95 = private unnamed_addr constant [25 x i8] c"C8SECTPFE_IB_READ_PNT(6)\00", align 1
+@.str.96 = private unnamed_addr constant [24 x i8] c"C8SECTPFE_IB_WRT_PNT(6)\00", align 1
+@.str.97 = private unnamed_addr constant [26 x i8] c"C8SECTPFE_IB_PRI_THRLD(6)\00", align 1
+@.str.98 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_STAT(6)\00", align 1
+@.str.99 = private unnamed_addr constant [21 x i8] c"C8SECTPFE_IB_MASK(6)\00", align 1
+@.str.100 = private unnamed_addr constant [20 x i8] c"C8SECTPFE_IB_SYS(6)\00", align 1
+@.str.101 = private unnamed_addr constant [11 x i8] c"DMA_CPU_ID\00", align 1
+@.str.102 = private unnamed_addr constant [12 x i8] c"DMA_CPU_VCR\00", align 1
+@.str.103 = private unnamed_addr constant [12 x i8] c"DMA_CPU_RUN\00", align 1
+@.str.104 = private unnamed_addr constant [11 x i8] c"DMA_CPU_PC\00", align 1
+@.str.105 = private unnamed_addr constant [22 x i8] c"DMA_PER_TPn_DREQ_MASK\00", align 1
+@.str.106 = private unnamed_addr constant [21 x i8] c"DMA_PER_TPn_DACK_SET\00", align 1
+@.str.107 = private unnamed_addr constant [17 x i8] c"DMA_PER_TPn_DREQ\00", align 1
+@.str.108 = private unnamed_addr constant [17 x i8] c"DMA_PER_TPn_DACK\00", align 1
+@.str.109 = private unnamed_addr constant [18 x i8] c"DMA_PER_DREQ_MODE\00", align 1
+@.str.110 = private unnamed_addr constant [19 x i8] c"DMA_PER_STBUS_SYNC\00", align 1
+@.str.111 = private unnamed_addr constant [21 x i8] c"DMA_PER_STBUS_ACCESS\00", align 1
+@.str.112 = private unnamed_addr constant [22 x i8] c"DMA_PER_STBUS_ADDRESS\00", align 1
+@.str.113 = private unnamed_addr constant [17 x i8] c"DMA_PER_IDLE_INT\00", align 1
+@.str.114 = private unnamed_addr constant [17 x i8] c"DMA_PER_PRIORITY\00", align 1
+@.str.115 = private unnamed_addr constant [19 x i8] c"DMA_PER_MAX_OPCODE\00", align 1
+@.str.116 = private unnamed_addr constant [18 x i8] c"DMA_PER_MAX_CHUNK\00", align 1
+@.str.117 = private unnamed_addr constant [18 x i8] c"DMA_PER_PAGE_SIZE\00", align 1
+@.str.118 = private unnamed_addr constant [20 x i8] c"DMA_PER_MBOX_STATUS\00", align 1
+@.str.119 = private unnamed_addr constant [17 x i8] c"DMA_PER_MBOX_SET\00", align 1
+@.str.120 = private unnamed_addr constant [19 x i8] c"DMA_PER_MBOX_CLEAR\00", align 1
+@.str.121 = private unnamed_addr constant [18 x i8] c"DMA_PER_MBOX_MASK\00", align 1
+@.str.122 = private unnamed_addr constant [23 x i8] c"DMA_PER_INJECT_PKT_SRC\00", align 1
+@.str.123 = private unnamed_addr constant [24 x i8] c"DMA_PER_INJECT_PKT_DEST\00", align 1
+@.str.124 = private unnamed_addr constant [24 x i8] c"DMA_PER_INJECT_PKT_ADDR\00", align 1
+@.str.125 = private unnamed_addr constant [19 x i8] c"DMA_PER_INJECT_PKT\00", align 1
+@.str.126 = private unnamed_addr constant [21 x i8] c"DMA_PER_PAT_PTR_INIT\00", align 1
+@.str.127 = private unnamed_addr constant [16 x i8] c"DMA_PER_PAT_PTR\00", align 1
+@.str.128 = private unnamed_addr constant [19 x i8] c"DMA_PER_SLEEP_MASK\00", align 1
+@.str.129 = private unnamed_addr constant [22 x i8] c"DMA_PER_SLEEP_COUNTER\00", align 1
+@.str.130 = private unnamed_addr constant [21 x i8] c"DMA_FIRMWARE_VERSION\00", align 1
+@.str.131 = private unnamed_addr constant [16 x i8] c"DMA_PTRREC_BASE\00", align 1
+@.str.132 = private unnamed_addr constant [24 x i8] c"DMA_PTRREC_INPUT_OFFSET\00", align 1
+@.str.133 = private unnamed_addr constant [16 x i8] c"DMA_ERRREC_BASE\00", align 1
+@.str.134 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(0)\00", align 1
+@.str.135 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(1)\00", align 1
+@.str.136 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(2)\00", align 1
+@.str.137 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(3)\00", align 1
+@.str.138 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(4)\00", align 1
+@.str.139 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(5)\00", align 1
+@.str.140 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(6)\00", align 1
+@.str.141 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(7)\00", align 1
+@.str.142 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(8)\00", align 1
+@.str.143 = private unnamed_addr constant [20 x i8] c"DMA_ERROR_RECORD(9)\00", align 1
+@.str.144 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(10)\00", align 1
+@.str.145 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(11)\00", align 1
+@.str.146 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(12)\00", align 1
+@.str.147 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(13)\00", align 1
+@.str.148 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(14)\00", align 1
+@.str.149 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(15)\00", align 1
+@.str.150 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(16)\00", align 1
+@.str.151 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(17)\00", align 1
+@.str.152 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(18)\00", align 1
+@.str.153 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(19)\00", align 1
+@.str.154 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(20)\00", align 1
+@.str.155 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(21)\00", align 1
+@.str.156 = private unnamed_addr constant [21 x i8] c"DMA_ERROR_RECORD(22)\00", align 1
+@.str.157 = private unnamed_addr constant [13 x i8] c"DMA_IDLE_REQ\00", align 1
+@.str.158 = private unnamed_addr constant [20 x i8] c"DMA_FIRMWARE_CONFIG\00", align 1
+@.str.159 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(0)\00", align 1
+@.str.160 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(1)\00", align 1
+@.str.161 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(2)\00", align 1
+@.str.162 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(3)\00", align 1
+@.str.163 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(4)\00", align 1
+@.str.164 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(5)\00", align 1
+@.str.165 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(6)\00", align 1
+@.str.166 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(7)\00", align 1
+@.str.167 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(8)\00", align 1
+@.str.168 = private unnamed_addr constant [13 x i8] c"PIDF_BASE(9)\00", align 1
+@.str.169 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(10)\00", align 1
+@.str.170 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(11)\00", align 1
+@.str.171 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(12)\00", align 1
+@.str.172 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(13)\00", align 1
+@.str.173 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(14)\00", align 1
+@.str.174 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(15)\00", align 1
+@.str.175 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(16)\00", align 1
+@.str.176 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(17)\00", align 1
+@.str.177 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(18)\00", align 1
+@.str.178 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(19)\00", align 1
+@.str.179 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(20)\00", align 1
+@.str.180 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(21)\00", align 1
+@.str.181 = private unnamed_addr constant [14 x i8] c"PIDF_BASE(22)\00", align 1
+@.str.182 = private unnamed_addr constant [17 x i8] c"PIDF_LEAK_ENABLE\00", align 1
+@.str.183 = private unnamed_addr constant [17 x i8] c"PIDF_LEAK_STATUS\00", align 1
+@.str.184 = private unnamed_addr constant [22 x i8] c"PIDF_LEAK_COUNT_RESET\00", align 1
+@.str.185 = private unnamed_addr constant [18 x i8] c"PIDF_LEAK_COUNTER\00", align 1
+
+; Function Attrs: noinline nounwind optnone uwtable
+define void @c8sectpfe_debugfs_init(%struct.c8sectpfei* %0) #0 {
+  %2 = alloca %struct.c8sectpfei*, align 8
+  %3 = alloca %struct.dentry*, align 8
+  %4 = alloca %struct.dentry*, align 8
+  store %struct.c8sectpfei* %0, %struct.c8sectpfei** %2, align 8
+  %5 = call %struct.dentry* @debugfs_create_dir(i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str, i32 0, i32 0), %struct.dentry* null)
+  store %struct.dentry* %5, %struct.dentry** %3, align 8
+  %6 = load %struct.dentry*, %struct.dentry** %3, align 8
+  %7 = icmp ne %struct.dentry* %6, null
+  br i1 %7, label %9, label %8
+
+8:                                                ; preds = %1
+  br label %53
+
+9:                                                ; preds = %1
+  %10 = load %struct.dentry*, %struct.dentry** %3, align 8
+  %11 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %12 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %11, i32 0, i32 2
+  store %struct.dentry* %10, %struct.dentry** %12, align 8
+  %13 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %14 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %13, i32 0, i32 0
+  %15 = load %struct.device*, %struct.device** %14, align 8
+  %16 = call i8* @devm_kzalloc(%struct.device* %15, i64 24, i32 6291648)
+  %17 = bitcast i8* %16 to %struct.debugfs_regset32*
+  %18 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %19 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %18, i32 0, i32 3
+  store %struct.debugfs_regset32* %17, %struct.debugfs_regset32** %19, align 8
+  %20 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %21 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %20, i32 0, i32 3
+  %22 = load %struct.debugfs_regset32*, %struct.debugfs_regset32** %21, align 8
+  %23 = icmp ne %struct.debugfs_regset32* %22, null
+  br i1 %23, label %25, label %24
+
+24:                                               ; preds = %9
+  br label %53
+
+25:                                               ; preds = %9
+  %26 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %27 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %26, i32 0, i32 3
+  %28 = load %struct.debugfs_regset32*, %struct.debugfs_regset32** %27, align 8
+  %29 = getelementptr inbounds %struct.debugfs_regset32, %struct.debugfs_regset32* %28, i32 0, i32 0
+  store %struct.debugfs_reg32* getelementptr inbounds ([183 x %struct.debugfs_reg32], [183 x %struct.debugfs_reg32]* @fei_sys_regs, i32 0, i32 0), %struct.debugfs_reg32** %29, align 8
+  %30 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %31 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %30, i32 0, i32 3
+  %32 = load %struct.debugfs_regset32*, %struct.debugfs_regset32** %31, align 8
+  %33 = getelementptr inbounds %struct.debugfs_regset32, %struct.debugfs_regset32* %32, i32 0, i32 1
+  store i32 183, i32* %33, align 8
+  %34 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %35 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %34, i32 0, i32 12
+  %36 = load i8*, i8** %35, align 8
+  %37 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %38 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %37, i32 0, i32 3
+  %39 = load %struct.debugfs_regset32*, %struct.debugfs_regset32** %38, align 8
+  %40 = getelementptr inbounds %struct.debugfs_regset32, %struct.debugfs_regset32* %39, i32 0, i32 2
+  store i8* %36, i8** %40, align 8
+  %41 = load %struct.dentry*, %struct.dentry** %3, align 8
+  %42 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %43 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %42, i32 0, i32 3
+  %44 = load %struct.debugfs_regset32*, %struct.debugfs_regset32** %43, align 8
+  %45 = call %struct.dentry* @debugfs_create_regset32(i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.1, i32 0, i32 0), i16 zeroext 292, %struct.dentry* %41, %struct.debugfs_regset32* %44)
+  store %struct.dentry* %45, %struct.dentry** %4, align 8
+  %46 = load %struct.dentry*, %struct.dentry** %4, align 8
+  %47 = icmp ne %struct.dentry* %46, null
+  br i1 %47, label %52, label %48
+
+48:                                               ; preds = %25
+  %49 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %50 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %49, i32 0, i32 0
+  %51 = load %struct.device*, %struct.device** %50, align 8
+  call void (%struct.device*, i8*, ...) @_dev_err(%struct.device* %51, i8* getelementptr inbounds ([43 x i8], [43 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([23 x i8], [23 x i8]* @__func__.c8sectpfe_debugfs_init, i32 0, i32 0))
+  br label %53
+
+52:                                               ; preds = %25
+  br label %55
+
+53:                                               ; preds = %48, %24, %8
+  %54 = load %struct.dentry*, %struct.dentry** %3, align 8
+  call void @debugfs_remove_recursive(%struct.dentry* %54)
+  br label %55
+
+55:                                               ; preds = %53, %52
+  ret void
+}
+
+declare %struct.dentry* @debugfs_create_dir(i8*, %struct.dentry*) #1
+
+; Function Attrs: noinline nounwind optnone uwtable
+define internal i8* @devm_kzalloc(%struct.device* %0, i64 %1, i32 %2) #0 {
+  %4 = alloca %struct.device*, align 8
+  %5 = alloca i64, align 8
+  %6 = alloca i32, align 4
+  store %struct.device* %0, %struct.device** %4, align 8
+  store i64 %1, i64* %5, align 8
+  store i32 %2, i32* %6, align 4
+  %7 = load %struct.device*, %struct.device** %4, align 8
+  %8 = load i64, i64* %5, align 8
+  %9 = load i32, i32* %6, align 4
+  %10 = or i32 %9, 32768
+  %11 = call noalias i8* @devm_kmalloc(%struct.device* %7, i64 %8, i32 %10)
+  ret i8* %11
+}
+
+declare %struct.dentry* @debugfs_create_regset32(i8*, i16 zeroext, %struct.dentry*, %struct.debugfs_regset32*) #1
+
+declare void @_dev_err(%struct.device*, i8*, ...) #1
+
+declare void @debugfs_remove_recursive(%struct.dentry*) #1
+
+; Function Attrs: noinline nounwind optnone uwtable
+define void @c8sectpfe_debugfs_exit(%struct.c8sectpfei* %0) #0 {
+  %2 = alloca %struct.c8sectpfei*, align 8
+  store %struct.c8sectpfei* %0, %struct.c8sectpfei** %2, align 8
+  %3 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %4 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %3, i32 0, i32 2
+  %5 = load %struct.dentry*, %struct.dentry** %4, align 8
+  call void @debugfs_remove_recursive(%struct.dentry* %5)
+  %6 = load %struct.c8sectpfei*, %struct.c8sectpfei** %2, align 8
+  %7 = getelementptr inbounds %struct.c8sectpfei, %struct.c8sectpfei* %6, i32 0, i32 2
+  store %struct.dentry* null, %struct.dentry** %7, align 8
+  ret void
+}
+
+declare noalias i8* @devm_kmalloc(%struct.device*, i64, i32) #1
+
+attributes #0 = { noinline nounwind optnone uwtable "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-jump-tables"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+fxsr,+mmx,+sse,+sse2,+x87" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #1 = { "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+fxsr,+mmx,+sse,+sse2,+x87" "unsafe-fp-math"="false" "use-soft-float"="false" }
+
+!llvm.module.flags = !{!0}
+!llvm.ident = !{!1}
+
+!0 = !{i32 1, !"wchar_size", i32 4}
+!1 = !{!"clang version 6.0.0 (tags/RELEASE_600/final)"}

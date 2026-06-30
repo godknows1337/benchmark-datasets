@@ -1,0 +1,29 @@
+; ModuleID = '/xxx/compiler_gym/llvm-v0/benchmark/github-v0/contents/github-v0/32399.bc'
+source_filename = "-"
+target datalayout = "e-i64:64-i128:128-v16:16-v32:32-n16:32:64"
+target triple = "nvptx64-nvidia-nvcl"
+
+; Function Attrs: noinline norecurse nounwind
+define spir_kernel void @debug(i32 addrspace(1)* nocapture %0) local_unnamed_addr #0 !kernel_arg_addr_space !4 !kernel_arg_access_qual !5 !kernel_arg_type !6 !kernel_arg_base_type !6 !kernel_arg_type_qual !7 {
+  store i32 128, i32 addrspace(1)* %0, align 4, !tbaa !8
+  ret void
+}
+
+
+!nvvm.annotations = !{!0}
+!llvm.module.flags = !{!1}
+!opencl.ocl.version = !{!2}
+!llvm.ident = !{!3}
+
+!0 = !{void (i32 addrspace(1)*)* @debug, !"kernel", i32 1}
+!1 = !{i32 1, !"wchar_size", i32 4}
+!2 = !{i32 1, i32 0}
+!3 = !{!"clang version 6.0.0 (tags/RELEASE_600/final)"}
+!4 = !{i32 1}
+!5 = !{!"none"}
+!6 = !{!"int*"}
+!7 = !{!""}
+!8 = !{!9, !9, i64 0}
+!9 = !{!"int", !10, i64 0}
+!10 = !{!"omnipotent char", !11, i64 0}
+!11 = !{!"Simple C/C++ TBAA"}

@@ -1,0 +1,114 @@
+; ModuleID = '/xxx/compiler_gym/llvm-v0/benchmark/github-v0/contents/github-v0/20364.bc'
+source_filename = "-"
+target datalayout = "e-i64:64-i128:128-v16:16-v32:32-n16:32:64"
+target triple = "nvptx64-nvidia-nvcl"
+
+@AES0_C = local_unnamed_addr addrspace(4) constant [256 x i32] [i32 -1520213050, i32 -2072216328, i32 -1720223762, i32 -1921287178, i32 234025727, i32 -1117033514, i32 -1318096930, i32 1422247313, i32 1345335392, i32 50397442, i32 -1452841010, i32 2099981142, i32 436141799, i32 1658312629, i32 -424957107, i32 -1703512340, i32 1170918031, i32 -1652391393, i32 1086966153, i32 -2021818886, i32 368769775, i32 -346465870, i32 -918075506, i32 200339707, i32 -324162239, i32 1742001331, i32 -39673249, i32 -357585083, i32 -1080255453, i32 -140204973, i32 -1770884380, i32 1539358875, i32 -1028147339, i32 486407649, i32 -1366060227, i32 1780885068, i32 1513502316, i32 1094664062, i32 49805301, i32 1338821763, i32 1546925160, i32 -190470831, i32 887481809, i32 150073849, i32 -1821281822, i32 1943591083, i32 1395732834, i32 1058346282, i32 201589768, i32 1388824469, i32 1696801606, i32 1589887901, i32 672667696, i32 -1583966665, i32 251987210, i32 -1248159185, i32 151455502, i32 907153956, i32 -1686077413, i32 1038279391, i32 652995533, i32 1764173646, i32 -843926913, i32 -1619692054, i32 453576978, i32 -1635548387, i32 1949051992, i32 773462580, i32 756751158, i32 -1301385508, i32 -296068428, i32 -73359269, i32 -162377052, i32 1295727478, i32 1641469623, i32 -827083907, i32 2066295122, i32 1055122397, i32 1898917726, i32 -1752923117, i32 -179088474, i32 1758581177, i32 0, i32 753790401, i32 1612718144, i32 536673507, i32 -927878791, i32 -312779850, i32 -1100322092, i32 1187761037, i32 -641810841, i32 1262041458, i32 -565556588, i32 -733197160, i32 -396863312, i32 1255133061, i32 1808847035, i32 720367557, i32 -441800113, i32 385612781, i32 -985447546, i32 -682799718, i32 1429418854, i32 -1803188975, i32 -817543798, i32 284817897, i32 100794884, i32 -2122350594, i32 -263171936, i32 1144798328, i32 -1163944155, i32 -475486133, i32 -212774494, i32 -22830243, i32 -1069531008, i32 -1970303227, i32 -1382903233, i32 -1130521311, i32 1211644016, i32 83228145, i32 -541279133, i32 -1044990345, i32 1977277103, i32 1663115586, i32 806359072, i32 452984805, i32 250868733, i32 1842533055, i32 1288555905, i32 336333848, i32 890442534, i32 804056259, i32 -513843266, i32 -1567123659, i32 -867941240, i32 957814574, i32 1472513171, i32 -223893675, i32 -2105639172, i32 1195195770, i32 -1402706744, i32 -413311558, i32 723065138, i32 -1787595802, i32 -1604296512, i32 -1736343271, i32 -783331426, i32 2145180835, i32 1713513028, i32 2116692564, i32 -1416589253, i32 -2088204277, i32 -901364084, i32 703524551, i32 -742868885, i32 1007948840, i32 2044649127, i32 -497131844, i32 487262998, i32 1994120109, i32 1004593371, i32 1446130276, i32 1312438900, i32 503974420, i32 -615954030, i32 168166924, i32 1814307912, i32 -463709000, i32 1573044895, i32 1859376061, i32 -273896381, i32 -1503501628, i32 -1466855111, i32 -1533700815, i32 937747667, i32 -1954973198, i32 854058965, i32 1137232011, i32 1496790894, i32 -1217565222, i32 -1936880383, i32 1691735473, i32 -766620004, i32 -525751991, i32 -1267962664, i32 -95005012, i32 133494003, i32 636152527, i32 -1352309302, i32 -1904575756, i32 -374428089, i32 403179536, i32 -709182865, i32 -2005370640, i32 1864705354, i32 1915629148, i32 605822008, i32 -240736681, i32 -944458637, i32 1371981463, i32 602466507, i32 2094914977, i32 -1670089496, i32 555687742, i32 -582268010, i32 -591544991, i32 -2037675251, i32 -2054518257, i32 -1871679264, i32 1111375484, i32 -994724495, i32 -1436129588, i32 -666351472, i32 84083462, i32 32962295, i32 302911004, i32 -1553899070, i32 1597322602, i32 -111716434, i32 -793134743, i32 -1853454825, i32 1489093017, i32 656219450, i32 -1180787161, i32 954327513, i32 335083755, i32 -1281845205, i32 856756514, i32 -1150719534, i32 1893325225, i32 -1987146233, i32 -1483434957, i32 -1231316179, i32 572399164, i32 -1836611819, i32 552200649, i32 1238290055, i32 -11184726, i32 2015897680, i32 2061492133, i32 -1886614525, i32 -123625127, i32 -2138470135, i32 386731290, i32 -624967835, i32 837215959, i32 -968736124, i32 -1201116976, i32 -1019133566, i32 -1332111063, i32 1999449434, i32 286199582, i32 -877612933, i32 -61582168, i32 -692339859, i32 974525996], align 4
+
+; Function Attrs: norecurse nounwind readonly
+define <4 x i32> @AES_Round(i32 addrspace(3)* nocapture readonly %0, i32 addrspace(3)* nocapture readonly %1, i32 addrspace(3)* nocapture readonly %2, i32 addrspace(3)* nocapture readonly %3, <4 x i32> %4, <4 x i32> %5) local_unnamed_addr #0 {
+  %7 = extractelement <4 x i32> %4, i64 0
+  %8 = and i32 %7, 255
+  %9 = zext i32 %8 to i64
+  %10 = getelementptr inbounds i32, i32 addrspace(3)* %0, i64 %9
+  %11 = load i32, i32 addrspace(3)* %10, align 4, !tbaa !3
+  %12 = extractelement <4 x i32> %4, i64 1
+  %13 = bitcast i32 %12 to <4 x i8>
+  %14 = extractelement <4 x i8> %13, i64 1
+  %15 = zext i8 %14 to i64
+  %16 = getelementptr inbounds i32, i32 addrspace(3)* %1, i64 %15
+  %17 = load i32, i32 addrspace(3)* %16, align 4, !tbaa !3
+  %18 = xor i32 %17, %11
+  %19 = extractelement <4 x i32> %4, i64 2
+  %20 = bitcast i32 %19 to <4 x i8>
+  %21 = extractelement <4 x i8> %20, i64 2
+  %22 = zext i8 %21 to i64
+  %23 = getelementptr inbounds i32, i32 addrspace(3)* %2, i64 %22
+  %24 = load i32, i32 addrspace(3)* %23, align 4, !tbaa !3
+  %25 = xor i32 %18, %24
+  %26 = extractelement <4 x i32> %4, i64 3
+  %27 = bitcast i32 %26 to <4 x i8>
+  %28 = extractelement <4 x i8> %27, i64 3
+  %29 = zext i8 %28 to i64
+  %30 = getelementptr inbounds i32, i32 addrspace(3)* %3, i64 %29
+  %31 = load i32, i32 addrspace(3)* %30, align 4, !tbaa !3
+  %32 = xor i32 %25, %31
+  %33 = insertelement <4 x i32> undef, i32 %32, i64 0
+  %34 = and i32 %12, 255
+  %35 = zext i32 %34 to i64
+  %36 = getelementptr inbounds i32, i32 addrspace(3)* %0, i64 %35
+  %37 = load i32, i32 addrspace(3)* %36, align 4, !tbaa !3
+  %38 = extractelement <4 x i8> %20, i64 1
+  %39 = zext i8 %38 to i64
+  %40 = getelementptr inbounds i32, i32 addrspace(3)* %1, i64 %39
+  %41 = load i32, i32 addrspace(3)* %40, align 4, !tbaa !3
+  %42 = xor i32 %41, %37
+  %43 = extractelement <4 x i8> %27, i64 2
+  %44 = zext i8 %43 to i64
+  %45 = getelementptr inbounds i32, i32 addrspace(3)* %2, i64 %44
+  %46 = load i32, i32 addrspace(3)* %45, align 4, !tbaa !3
+  %47 = xor i32 %42, %46
+  %48 = bitcast i32 %7 to <4 x i8>
+  %49 = extractelement <4 x i8> %48, i64 3
+  %50 = zext i8 %49 to i64
+  %51 = getelementptr inbounds i32, i32 addrspace(3)* %3, i64 %50
+  %52 = load i32, i32 addrspace(3)* %51, align 4, !tbaa !3
+  %53 = xor i32 %47, %52
+  %54 = insertelement <4 x i32> %33, i32 %53, i64 1
+  %55 = and i32 %19, 255
+  %56 = zext i32 %55 to i64
+  %57 = getelementptr inbounds i32, i32 addrspace(3)* %0, i64 %56
+  %58 = load i32, i32 addrspace(3)* %57, align 4, !tbaa !3
+  %59 = extractelement <4 x i8> %27, i64 1
+  %60 = zext i8 %59 to i64
+  %61 = getelementptr inbounds i32, i32 addrspace(3)* %1, i64 %60
+  %62 = load i32, i32 addrspace(3)* %61, align 4, !tbaa !3
+  %63 = xor i32 %62, %58
+  %64 = extractelement <4 x i8> %48, i64 2
+  %65 = zext i8 %64 to i64
+  %66 = getelementptr inbounds i32, i32 addrspace(3)* %2, i64 %65
+  %67 = load i32, i32 addrspace(3)* %66, align 4, !tbaa !3
+  %68 = xor i32 %63, %67
+  %69 = extractelement <4 x i8> %13, i64 3
+  %70 = zext i8 %69 to i64
+  %71 = getelementptr inbounds i32, i32 addrspace(3)* %3, i64 %70
+  %72 = load i32, i32 addrspace(3)* %71, align 4, !tbaa !3
+  %73 = xor i32 %68, %72
+  %74 = insertelement <4 x i32> %54, i32 %73, i64 2
+  %75 = and i32 %26, 255
+  %76 = zext i32 %75 to i64
+  %77 = getelementptr inbounds i32, i32 addrspace(3)* %0, i64 %76
+  %78 = load i32, i32 addrspace(3)* %77, align 4, !tbaa !3
+  %79 = extractelement <4 x i8> %48, i64 1
+  %80 = zext i8 %79 to i64
+  %81 = getelementptr inbounds i32, i32 addrspace(3)* %1, i64 %80
+  %82 = load i32, i32 addrspace(3)* %81, align 4, !tbaa !3
+  %83 = xor i32 %82, %78
+  %84 = extractelement <4 x i8> %13, i64 2
+  %85 = zext i8 %84 to i64
+  %86 = getelementptr inbounds i32, i32 addrspace(3)* %2, i64 %85
+  %87 = load i32, i32 addrspace(3)* %86, align 4, !tbaa !3
+  %88 = xor i32 %83, %87
+  %89 = extractelement <4 x i8> %20, i64 3
+  %90 = zext i8 %89 to i64
+  %91 = getelementptr inbounds i32, i32 addrspace(3)* %3, i64 %90
+  %92 = load i32, i32 addrspace(3)* %91, align 4, !tbaa !3
+  %93 = xor i32 %88, %92
+  %94 = insertelement <4 x i32> %74, i32 %93, i64 3
+  %95 = xor <4 x i32> %94, %5
+  ret <4 x i32> %95
+}
+
+attributes #0 = { norecurse nounwind readonly "correctly-rounded-divide-sqrt-fp-math"="false" "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-jump-tables"="false" "no-nans-fp-math"="false" "no-signed-zeros-fp-math"="false" "no-trapping-math"="false" "stack-protector-buffer-size"="8" "target-features"="-satom" "unsafe-fp-math"="false" "use-soft-float"="false" }
+
+!llvm.module.flags = !{!0}
+!opencl.ocl.version = !{!1}
+!llvm.ident = !{!2}
+
+!0 = !{i32 1, !"wchar_size", i32 4}
+!1 = !{i32 1, i32 0}
+!2 = !{!"clang version 6.0.0 (tags/RELEASE_600/final)"}
+!3 = !{!4, !4, i64 0}
+!4 = !{!"int", !5, i64 0}
+!5 = !{!"omnipotent char", !6, i64 0}
+!6 = !{!"Simple C/C++ TBAA"}
